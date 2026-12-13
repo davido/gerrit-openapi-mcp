@@ -2,7 +2,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdChecks",
     "title": "Getchangeschangeidrevisionsrevisionidchecks",
-    "description": "Retrieves all checks for a given revision and change.",
+    "description": "Retrieves all checks for a given revision and change.\n\nAdditional fields can be obtained by adding `o` parameters.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -47,7 +47,7 @@
   {
     "name": "postChangesChangeIdRevisionsRevisionIdChecks",
     "title": "Postchangeschangeidrevisionsrevisionidchecks",
-    "description": "Creates a new check.",
+    "description": "Creates a new check.\n\nIn the request body the data for the checker must be provided as a CheckInput entity.\n\nNote that only users with the Administrate Checkers global capability are permitted to create check.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -139,7 +139,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdChecksCheckId",
     "title": "Getchangeschangeidrevisionsrevisionidcheckscheckid",
-    "description": "Retrieves a check.",
+    "description": "Retrieves a check.\n\nReturns a check regardless of the state that the checker is in (also for `DISABLED` checkers).\n\nAdditional fields can be obtained by adding `o` parameters.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -184,7 +184,7 @@
   {
     "name": "postChangesChangeIdRevisionsRevisionIdChecksCheckId",
     "title": "Postchangeschangeidrevisionsrevisionidcheckscheckid",
-    "description": "Updates a check. The semantics are the same as for CreateCheck.",
+    "description": "Updates a check. The semantics are the same as for CreateCheck.\n\nThis REST endpoint supports partial updates of the checker property set. Only properties that are set in the CheckInput entity are updated. Properties that are not set in the input (or that have `null` as value) are not touched.\n\nIf the checker-id is provided as part of the URL, it must either match the value provided in the request body via CheckInput or the value in the request body is omitted.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -276,7 +276,7 @@
   {
     "name": "postChangesChangeIdRevisionsRevisionIdChecksCheckIdRerun",
     "title": "Postchangeschangeidrevisionsrevisionidcheckscheckidrerun",
-    "description": "Reruns a check. As response the CheckInfo entity is returned that describes the created check.",
+    "description": "Reruns a check. As response the CheckInfo entity is returned that describes the created check.\n\nNotification options may be specified as RerunInput entity in the request body.\n\nThis REST endpoint supports rerunning a check. It also resets all relevant check fields such as `message`, `url`, `started` and `finished`.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -338,7 +338,7 @@
   {
     "name": "getPluginsChecksCheckers",
     "title": "Getpluginscheckscheckers",
-    "description": "Retrieves all checkers.",
+    "description": "Retrieves all checkers.\n\nNote that only users with the Administrate Checkers global capability are permitted to list checkers.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -364,7 +364,7 @@
   {
     "name": "postPluginsChecksCheckers",
     "title": "Postpluginscheckscheckers",
-    "description": "Creates a new checker.",
+    "description": "Creates a new checker.\n\nIn the request body the data for the checker must be provided as a CheckerCreateInput entity.\n\nNote that only users with the Administrate Checkers global capability are permitted to create checkers.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -429,7 +429,7 @@
   {
     "name": "getPluginsChecksCheckersCheckerId",
     "title": "Getpluginscheckscheckerscheckerid",
-    "description": "Retrieves a checker.",
+    "description": "Retrieves a checker.\n\nNote that only users with the Administrate Checkers global capability are permitted to retrieve checkers.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -457,7 +457,7 @@
   {
     "name": "postPluginsChecksCheckersCheckerId",
     "title": "Postpluginscheckscheckerscheckerid",
-    "description": "Updates a checker.",
+    "description": "Updates a checker.\n\nThe new property values must be set in the request body in a CheckerUpdateInput entity.\n\nThis REST endpoint supports partial updates of the checker property set. Only properties that are set in the CheckerUpdateInput entity are updated. Properties that are not set in the input (or that have `null` as value) are not touched.",
     "inputSchema": {
       "type": "object",
       "properties": {

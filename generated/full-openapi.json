@@ -359,7 +359,7 @@
       "get": {
         "operationId": "getAccounts",
         "summary": "Query accounts",
-        "description": "Queries accounts visible to the caller. The query is given by the query parameter; use limit and start to page and o to request extra fields.",
+        "description": "Queries accounts visible to the caller. The query string must be provided by the `q` parameter. The `n` parameter can be used to limit the returned results.\n\n[NOTE] Searching for accounts by email address can have different case sensitivity behavior depending on site configuration. See email operator for details.\n\nAs result a list of AccountInfo entities is returned.",
         "tags": [
           "accounts"
         ],
@@ -440,7 +440,7 @@
       "get": {
         "operationId": "getAccountsAccountId",
         "summary": "Get account",
-        "description": "Returns the details of one account as an AccountInfo entity.",
+        "description": "Returns an account as an AccountInfo entity.",
         "tags": [
           "accounts"
         ],
@@ -470,7 +470,7 @@
       "put": {
         "operationId": "putAccountsAccountId",
         "summary": "Create Account",
-        "description": "Creates a new account.",
+        "description": "Creates a new account.\n\nIn the request body additional data for the account can be provided as AccountInput.",
         "tags": [
           "accounts"
         ],
@@ -558,7 +558,7 @@
       "delete": {
         "operationId": "deleteAccountsAccountId",
         "summary": "Delete Account",
-        "description": "Deletes the given account if config enableDelete under accounts section is enabled.",
+        "description": "Deletes the given account if config `enableDelete` under accounts section is enabled.\n\nCurrently only supporting self deletion (regardless of the way \\{account-id\\} is provided).",
         "tags": [
           "accounts"
         ],
@@ -583,7 +583,7 @@
       "get": {
         "operationId": "getAccountsAccountIdActive",
         "summary": "Get Active",
-        "description": "Checks if an account is active.",
+        "description": "Checks if an account is active.\n\nIf the account is inactive the response is \"`204 No Content`\".",
         "tags": [
           "accounts"
         ],
@@ -616,7 +616,7 @@
       "put": {
         "operationId": "putAccountsAccountIdActive",
         "summary": "Set Active",
-        "description": "Sets the account state to active.",
+        "description": "Sets the account state to active.\n\nIf the account was already active the response is \"`200 OK`\".",
         "tags": [
           "accounts"
         ],
@@ -646,7 +646,7 @@
       "delete": {
         "operationId": "deleteAccountsAccountIdActive",
         "summary": "Delete Active",
-        "description": "Sets the account state to inactive.",
+        "description": "Sets the account state to inactive.\n\nIf the account was already inactive the response is \"`409 Conflict`\".",
         "tags": [
           "accounts"
         ],
@@ -677,7 +677,7 @@
       "get": {
         "operationId": "getAccountsAccountIdAgreements",
         "summary": "List Contributor Agreements",
-        "description": "Gets a list of the user's signed contributor agreements.",
+        "description": "Gets a list of the user's signed contributor agreements.\n\n[delete-draft-comments]",
         "tags": [
           "accounts"
         ],
@@ -717,7 +717,7 @@
       "put": {
         "operationId": "putAccountsAccountIdAgreements",
         "summary": "Sign Contributor Agreement",
-        "description": "Signs a contributor agreement.",
+        "description": "Signs a contributor agreement.\n\nThe contributor agreement must be provided in the request body as a ContributorAgreementInput.",
         "tags": [
           "accounts"
         ],
@@ -766,7 +766,7 @@
       "get": {
         "operationId": "getAccountsAccountIdAvatar",
         "summary": "Get Avatar",
-        "description": "Retrieves the avatar image of the user.",
+        "description": "Retrieves the avatar image of the user.\n\nWith the `size` option (alias `s`) you can specify the preferred size in pixels (height and width).",
         "tags": [
           "accounts"
         ],
@@ -839,7 +839,7 @@
       "get": {
         "operationId": "getAccountsAccountIdCapabilities",
         "summary": "List Account Capabilities",
-        "description": "Returns the global capabilities that are enabled for the specified user.",
+        "description": "Returns the global capabilities that are enabled for the specified user.\n\nIf the global capabilities for the calling user should be listed, `self` can be used as account-id. This can be used by UI tools to discover if administrative features are available to the caller, so they can hide (or show) relevant UI actions.\n\nget::/accounts/self/capabilities?q=createGroup",
         "tags": [
           "accounts"
         ],
@@ -891,7 +891,7 @@
       "get": {
         "operationId": "getAccountsAccountIdCapabilitiesCapabilityId",
         "summary": "Check Account Capability",
-        "description": "Checks if a user has a certain global capability.",
+        "description": "Checks if a user has a certain global capability.\n\nIf the user doesn't have the global capability the response is \"`404 Not Found`\".\n\nget::/accounts/self/capabilities/createGroup",
         "tags": [
           "accounts"
         ],
@@ -973,7 +973,7 @@
       "put": {
         "operationId": "putAccountsAccountIdDisplayname",
         "summary": "Set Display Name",
-        "description": "The new display name must be provided in the request body inside a DisplayNameInput entity.",
+        "description": "The new display name must be provided in the request body inside a DisplayNameInput entity.\n\nAs response the new display name is returned.\n\nIf the Display Name was deleted the response is \"`204 No Content`\".",
         "tags": [
           "accounts"
         ],
@@ -1025,7 +1025,7 @@
       "post": {
         "operationId": "postAccountsAccountIdDraftsDelete",
         "summary": "Delete Draft Comments",
-        "description": "Deletes some or all of a user's draft comments. The set of comments to delete is specified as a DeleteDraftCommentsInput entity. An empty input entity deletes all comments.",
+        "description": "Deletes some or all of a user's draft comments. The set of comments to delete is specified as a DeleteDraftCommentsInput entity. An empty input entity deletes all comments.\n\nOnly drafts belonging to the caller may be deleted.",
         "tags": [
           "accounts"
         ],
@@ -1111,7 +1111,7 @@
       "get": {
         "operationId": "getAccountsAccountIdEmails",
         "summary": "List Account Emails",
-        "description": "Returns the email addresses that are configured for the specified user.",
+        "description": "Returns the email addresses that are configured for the specified user.\n\nModifyAccount capability is required to view emails of other users.",
         "tags": [
           "accounts"
         ],
@@ -1197,7 +1197,7 @@
       "put": {
         "operationId": "putAccountsAccountIdEmailsEmailId",
         "summary": "Create Account Email",
-        "description": "Registers a new email address for the user. A verification email is sent with a link that needs to be visited to confirm the email address, unless DEVELOPMENT_BECOME_ANY_ACCOUNT is used as authentication type. For the development mode email addresses are directly added without confirmation.",
+        "description": "Registers a new email address for the user. A verification email is sent with a link that needs to be visited to confirm the email address, unless `DEVELOPMENT_BECOME_ANY_ACCOUNT` is used as authentication type. For the development mode email addresses are directly added without confirmation. A Gerrit administrator may add an email address without confirmation by setting `no_confirmation` in the EmailInput. If sendemail.allowrcpt is configured, the added email address must belong to a domain that is allowed, unless `no_confirmation` is set. If sendemail.denyrcpt is configured, make sure that the added email address is *not* disallowed or belongs to a domain that is disallowed.\n\nThe EmailInput object in the request body may contain additional options for the email address.",
         "tags": [
           "accounts"
         ],
@@ -1326,7 +1326,7 @@
       "put": {
         "operationId": "putAccountsAccountIdEmailsEmailIdAvatar",
         "summary": "Set Avatar Email",
-        "description": "Sets an email address as the avatar email address for an account. The avatar email address is used for avatar lookup, e.g. via Gravatar.",
+        "description": "Sets an email address as the avatar email address for an account. The avatar email address is used for avatar lookup, e.g. via Gravatar.\n\nOnly an email address that is assigned to the account can be set as its avatar email address. Callers that are not the account owner must have the 'Modify Account' global capability.\n\nIf the email address was already the avatar email address of the account the response is \"`200 OK`\".\n\nIf the account is not found, or if the email address is not assigned to the account, the response is \"`404 Not Found`\".",
         "tags": [
           "accounts"
         ],
@@ -1366,7 +1366,7 @@
       "put": {
         "operationId": "putAccountsAccountIdEmailsEmailIdPreferred",
         "summary": "Set Preferred Email",
-        "description": "Sets an email address as preferred email address for an account.",
+        "description": "Sets an email address as preferred email address for an account.\n\nIf the email address was already the preferred email address of the account the response is \"`200 OK`\".",
         "tags": [
           "accounts"
         ],
@@ -1406,7 +1406,7 @@
       "get": {
         "operationId": "getAccountsAccountIdExternalIds",
         "summary": "Get Account External IDs",
-        "description": "Retrieves the external ids of a user account.",
+        "description": "Retrieves the external ids of a user account.\n\nOnly external ids belonging to the caller may be requested. Users that have Modify Account can request external ids that belong to other accounts.",
         "tags": [
           "accounts"
         ],
@@ -1448,7 +1448,7 @@
       "post": {
         "operationId": "postAccountsAccountIdExternalIdsDelete",
         "summary": "Delete Account External IDs",
-        "description": "Delete a list of external ids for a user account. The target external ids must be provided as a list in the request body.",
+        "description": "Delete a list of external ids for a user account. The target external ids must be provided as a list in the request body.\n\nOnly external ids belonging to the caller may be deleted. Users that have Modify Account can delete external ids that belong to other accounts. External ids in the 'username:' scheme can only be deleted by users that have Administrate Server or both Maintain Server and Modify Account since the user may not be able to login anymore, after the removal of the external id with scheme 'username:'. Users cannot delete their own external id with scheme 'username:' in order to prevent they can lock themselves out since they may not be able to login anymore.",
         "tags": [
           "accounts"
         ],
@@ -1521,7 +1521,7 @@
       "post": {
         "operationId": "postAccountsAccountIdGpgkeys",
         "summary": "Add/Delete GPG Keys",
-        "description": "Add or delete one or more GPG keys for a user.",
+        "description": "Add or delete one or more GPG keys for a user.\n\nThe changes must be provided in the request body as a GpgKeysInput entity. Each new GPG key is provided in ASCII armored format, and must contain a self-signed certification matching a registered email or other identity of the user.",
         "tags": [
           "accounts"
         ],
@@ -1641,7 +1641,7 @@
       "get": {
         "operationId": "getAccountsAccountIdGroups",
         "summary": "List Groups",
-        "description": "Lists all groups that contain the specified user as a member.",
+        "description": "Lists all groups that contain the specified user as a member.\n\nget::/accounts/self/groups/",
         "tags": [
           "accounts"
         ],
@@ -1701,7 +1701,7 @@
       "get": {
         "operationId": "getAccountsAccountIdName",
         "summary": "Get Account Name",
-        "description": "Retrieves the full name of an account.",
+        "description": "Retrieves the full name of an account.\n\nIf the account does not have a name an empty string is returned.",
         "tags": [
           "accounts"
         ],
@@ -1731,7 +1731,7 @@
       "put": {
         "operationId": "putAccountsAccountIdName",
         "summary": "Set Account Name",
-        "description": "Sets the full name of an account.",
+        "description": "Sets the full name of an account.\n\nThe new account name must be provided in the request body inside an AccountNameInput entity.\n\nIf the name was deleted the response is \"`204 No Content`\".\n\nSome realms may not allow to modify the account name. In this case the request is rejected with \"`405 Method Not Allowed`\".",
         "tags": [
           "accounts"
         ],
@@ -1824,7 +1824,7 @@
       "get": {
         "operationId": "getAccountsAccountIdOauthtoken",
         "summary": "Get OAuth Access Token",
-        "description": "Returns a previously obtained OAuth access token.",
+        "description": "Returns a previously obtained OAuth access token.\n\nIf there is no token available, or the token has expired and could not be renewed, \"`404 Not Found`\" is returned as response. Requests to obtain an access token of another user are rejected with \"`403 Forbidden`\". If the `oauth_tokens` cache is disabled with `cache.oauth_tokens.memoryLimit = 0`, \"`409 Conflict`\" is returned as response.\n\nAn expired token is renewed on read from its refresh token when the account's OAuth provider supports and has enabled token refresh, so the endpoint keeps returning a valid token (usable as a Git-over-HTTP password). If it cannot be renewed, the endpoint reports \"`404 Not Found`\" without evicting the cached entry (its refresh token is retained for a later `oauth-token evict` or `revoke`).",
         "tags": [
           "accounts"
         ],
@@ -1864,7 +1864,7 @@
       "put": {
         "operationId": "putAccountsAccountIdPasswordHttp",
         "summary": "Set/Generate HTTP Password",
-        "description": "Sets/Generates an authentication token with id legacy for an account.",
+        "description": "Sets/Generates an authentication token with id `legacy` for an account.\n\nThe options for setting/generating the HTTP password must be provided in the request body inside a HttpPasswordInput entity.\n\nThe account must have a username.\n\nIf the token was deleted the response is \"`204 No Content`\".",
         "tags": [
           "accounts"
         ],
@@ -1909,7 +1909,7 @@
       "delete": {
         "operationId": "deleteAccountsAccountIdPasswordHttp",
         "summary": "Delete HTTP Password",
-        "description": "Deletes the token with id legacy of an account.",
+        "description": "Deletes the token with id `legacy` of an account.",
         "tags": [
           "accounts"
         ],
@@ -1983,7 +1983,7 @@
       "put": {
         "operationId": "putAccountsAccountIdPreferences",
         "summary": "Set User Preferences",
-        "description": "Sets the user's preferences.",
+        "description": "Sets the user's preferences.\n\nThe new preferences must be provided in the request body as a PreferencesInput entity.",
         "tags": [
           "accounts"
         ],
@@ -2109,7 +2109,7 @@
       "put": {
         "operationId": "putAccountsAccountIdPreferencesDiff",
         "summary": "Set Diff Preferences",
-        "description": "Sets the diff preferences of a user.",
+        "description": "Sets the diff preferences of a user.\n\nThe new diff preferences must be provided in the request body as a DiffPreferencesInput entity.",
         "tags": [
           "accounts"
         ],
@@ -2218,7 +2218,7 @@
       "put": {
         "operationId": "putAccountsAccountIdPreferencesEdit",
         "summary": "Set Edit Preferences",
-        "description": "Sets the edit preferences of a user.",
+        "description": "Sets the edit preferences of a user.\n\nThe new edit preferences must be provided in the request body as a EditPreferencesInfo entity.",
         "tags": [
           "accounts"
         ],
@@ -2326,7 +2326,7 @@
       "post": {
         "operationId": "postAccountsAccountIdSshkeys",
         "summary": "Add SSH Key",
-        "description": "Adds an SSH key for a user.",
+        "description": "Adds an SSH key for a user.\n\nThe SSH public key must be provided as raw content in the request body.\n\nTrying to add an SSH key that already exists succeeds, but no new SSH key is persisted.",
         "tags": [
           "accounts"
         ],
@@ -2461,7 +2461,7 @@
       "get": {
         "operationId": "getAccountsAccountIdStarredChanges",
         "summary": "Get changes with default star",
-        "description": "Gets the changes that were starred with the default star by the identified user account.",
+        "description": "Gets the changes that were starred with the default star by the identified user account. This URL endpoint is functionally identical to the changes query `GET /changes/?q=is:starred`. The result is a list of ChangeInfo entities.",
         "tags": [
           "accounts"
         ],
@@ -2520,7 +2520,7 @@
       "put": {
         "operationId": "putAccountsAccountIdStarredChangesStarredChangeId",
         "summary": "Put Default Star On Change",
-        "description": "Star a change with the default label. Changes starred with the default label are returned for the search query is:starred or has:star and automatically notify the user whenever updates are made to the change.",
+        "description": "Star a change with the default label. Changes starred with the default label are returned for the search query `is:starred` or `has:star` and automatically notify the user whenever updates are made to the change.",
         "tags": [
           "accounts"
         ],
@@ -2606,7 +2606,7 @@
       "get": {
         "operationId": "getAccountsAccountIdState",
         "summary": "Get Account State",
-        "description": "Retrieves the superset of all information related to an account. This information is useful to inspect issues with the account and its permissions. The account state is returned as an AccountStateInfo entity.",
+        "description": "Retrieves the superset of all information related to an account. This information is useful to inspect issues with the account and its permissions. The account state is returned as an AccountStateInfo entity.\n\nUsers can only get the own account state. Getting the account state of other users is not allowed. To invoke the REST endpoint users can use 'self' as account-id in the URL, which resolves to the calling user.",
         "tags": [
           "accounts"
         ],
@@ -2638,7 +2638,7 @@
       "get": {
         "operationId": "getAccountsAccountIdStatus",
         "summary": "Get Account Status",
-        "description": "Retrieves the status of an account.",
+        "description": "Retrieves the status of an account.\n\nIf the account does not have a status an empty string is returned.",
         "tags": [
           "accounts"
         ],
@@ -2668,7 +2668,7 @@
       "put": {
         "operationId": "putAccountsAccountIdStatus",
         "summary": "Set Account Status",
-        "description": "Sets the status of an account.",
+        "description": "Sets the status of an account.\n\nThe new account status must be provided in the request body inside an AccountStatusInput entity.\n\nIf the status was deleted the response is \"`204 No Content`\".",
         "tags": [
           "accounts"
         ],
@@ -2762,7 +2762,7 @@
       "put": {
         "operationId": "putAccountsAccountIdTokensTokenId",
         "summary": "Create Authentication token",
-        "description": "Creates a new token for an account. The token is usually generated. Administrators can also set a specific token for an account.",
+        "description": "Creates a new token for an account. The token is usually generated. Administrators can also set a specific token for an account.\n\nThe options for setting the token must be provided in the request body inside a AuthTokenInput entity.\n\nThe account must have a username. The token-id must be unique among other token-ids used by the account. It has to start with a letter and must only contain upper- or lowercase letters, digits, `-` or `_`.",
         "tags": [
           "accounts"
         ],
@@ -2819,7 +2819,7 @@
       "delete": {
         "operationId": "deleteAccountsAccountIdTokensTokenId",
         "summary": "Delete Authentication Token",
-        "description": "Deletes the token with the given token-id of an account.",
+        "description": "Deletes the token with the given `token-id` of an account.",
         "tags": [
           "accounts"
         ],
@@ -2859,7 +2859,7 @@
       "get": {
         "operationId": "getAccountsAccountIdUsername",
         "summary": "Get Username",
-        "description": "Retrieves the username of an account.",
+        "description": "Retrieves the username of an account.\n\nIf the account does not have a username the response is \"`404 Not Found`\".",
         "tags": [
           "accounts"
         ],
@@ -2889,7 +2889,7 @@
       "put": {
         "operationId": "putAccountsAccountIdUsername",
         "summary": "Set Username",
-        "description": "The new username must be provided in the request body inside a UsernameInput entity.",
+        "description": "The new username must be provided in the request body inside a UsernameInput entity.\n\nOnce set, the username cannot be changed or deleted. If attempted this fails with \"`405 Method Not Allowed`\".\n\nAs response the new username is returned.",
         "tags": [
           "accounts"
         ],
@@ -3061,7 +3061,7 @@
       "get": {
         "operationId": "getChanges",
         "summary": "Query changes",
-        "description": "Queries changes visible to the caller. The query is given by the repeatable query parameter; use limit/start to page and o to request extra fields.",
+        "description": "Queries changes visible to the caller. The query string must be provided by the `q` parameter. The `n` parameter can be used to limit the returned results. The `no-limit` parameter can be used remove the default limit on queries and return all results (does not apply to anonymous requests). This might not be supported by all index backends.\n\nAs result a list of ChangeInfo entries is returned. The change output is sorted by the last update time, most recently updated to oldest updated.",
         "tags": [
           "changes"
         ],
@@ -3207,7 +3207,7 @@
       "post": {
         "operationId": "postChanges",
         "summary": "Create change",
-        "description": "Creates a new change from a ChangeInput entity.",
+        "description": "The change input ChangeInput entity must be provided in the request body. It is not allowed to create changes under `refs/tags/` or Gerrit internal ref namespaces such as `refs/changes/`, `refs/meta/external-ids/`, and `refs/users/`. The request would fail with `400 Bad Request` in this case.\n\nTo create a change the calling user must be allowed to upload to code review.",
         "tags": [
           "changes"
         ],
@@ -3269,7 +3269,7 @@
       "get": {
         "operationId": "getChangesChangeId",
         "summary": "Get change",
-        "description": "Retrieves a single change as a ChangeInfo entity; request additional data with the o parameter.",
+        "description": "Retrieves a change.\n\nAdditional fields can be obtained by adding `o` parameters, each option requires more database lookups and slows down the query response time to the client so they are generally disabled by default. Fields are described in Query Changes.\n\nHistorical state of the change can be retrieved by specifying the `meta=SHA-1` parameter. This will use a historical NoteDb snapshot to populate ChangeInfo. If the SHA-1 is not reachable as a NoteDb state, status code 412 is returned.",
         "tags": [
           "changes"
         ],
@@ -3352,7 +3352,7 @@
       "delete": {
         "operationId": "deleteChangesChangeId",
         "summary": "Delete Change",
-        "description": "Deletes a change.",
+        "description": "Deletes a change.\n\nNew or abandoned changes can be deleted by their owner if the user is granted the Delete Own Changes permission, otherwise only by administrators.",
         "tags": [
           "changes"
         ],
@@ -3377,7 +3377,7 @@
       "post": {
         "operationId": "postChangesChangeIdAbandon",
         "summary": "Abandon change",
-        "description": "Abandons a change; an optional message is posted as a change message.",
+        "description": "Abandons a change.\n\nThe request body does not need to include a AbandonInput entity if no review comment is added.\n\nAbandoning a change also removes all users from the attention set.\n\nAn email will be sent using the \"abandon\" template. The notify handling is ALL. Notifications are suppressed on WIP changes that have never started review.\n\n[options=\"header\",cols=\"1,2\"]",
         "tags": [
           "changes"
         ],
@@ -3501,7 +3501,7 @@
       "post": {
         "operationId": "postChangesChangeIdAttention",
         "summary": "Add To Attention Set",
-        "description": "Adds a single user to the attention set of a change.",
+        "description": "Adds a single user to the attention set of a change.\n\nA user can only be added if they are not in the attention set. If a user is added while already in the attention set, the request is silently ignored.\n\nThe user must be a reviewer, cc, uploader, or owner on the change.",
         "tags": [
           "changes"
         ],
@@ -3562,7 +3562,7 @@
       "delete": {
         "operationId": "deleteChangesChangeIdAttentionAttentionSetEntryId",
         "summary": "Remove from Attention Set",
-        "description": "'POST /changes/\\{change-id\\}/attention/\\{account-id\\}/delete' --",
+        "description": "'POST /changes/\\{change-id\\}/attention/\\{account-id\\}/delete'\n\nDeletes a single user from the attention set of a change.\n\nA user can only be removed from the attention set if they are currently in the attention set. Otherwise, the request is silently ignored.",
         "tags": [
           "changes"
         ],
@@ -3609,7 +3609,7 @@
       "post": {
         "operationId": "postChangesChangeIdAttentionAttentionSetEntryIdDelete",
         "summary": "Remove from Attention Set",
-        "description": "Deletes a single user from the attention set of a change.",
+        "description": "Deletes a single user from the attention set of a change.\n\nA user can only be removed from the attention set if they are currently in the attention set. Otherwise, the request is silently ignored.",
         "tags": [
           "changes"
         ],
@@ -3664,7 +3664,7 @@
       "get": {
         "operationId": "getChangesChangeIdCheck",
         "summary": "Check Change",
-        "description": "Performs consistency checks on the change, and returns a ChangeInfo entity with the problems field set to a list of ProblemInfo entities.",
+        "description": "Performs consistency checks on the change, and returns a ChangeInfo entity with the `problems` field set to a list of ProblemInfo entities.\n\nDepending on the type of problem, some fields not marked optional may be missing from the result. At least `id`, `project`, `branch`, and `_number` will be present.",
         "tags": [
           "changes"
         ],
@@ -3717,7 +3717,7 @@
       "post": {
         "operationId": "postChangesChangeIdCheck",
         "summary": "Fix Change",
-        "description": "Performs consistency checks on the change as with GET /check, and additionally fixes any problems that can be fixed automatically. The returned field values reflect any fixes.",
+        "description": "Performs consistency checks on the change as with GET /check, and additionally fixes any problems that can be fixed automatically. The returned field values reflect any fixes.\n\nSome fixes have options controlling their behavior, which can be set in the FixInput entity body.\n\nOnly the change owner, a project owner, or an administrator may fix changes.",
         "tags": [
           "changes"
         ],
@@ -3763,7 +3763,7 @@
       "post": {
         "operationId": "postChangesChangeIdCheckSubmitRequirement",
         "summary": "Check Submit Requirement",
-        "description": "Tests a submit requirement and returns the result as a SubmitRequirementResultInfo.",
+        "description": "Tests a submit requirement and returns the result as a SubmitRequirementResultInfo.\n\n* In the request body as a SubmitRequirementInput. * By passing the two request parameters `sr-name` and `refs-config-change-id`. The submit requirement will then be loaded from the project config pointed to by the latest patchset of this change ID. The `sr-name` should point to an existing submit-requirement and the `refs-config-change-id` must be a valid change identifier for a change in the refs/meta/config branch, otherwise the request would fail with `400 Bad Request`.\n\nNote that this endpoint does not modify the change resource.",
         "tags": [
           "changes"
         ],
@@ -3839,7 +3839,7 @@
       "get": {
         "operationId": "getChangesChangeIdComments",
         "summary": "List change comments",
-        "description": "Lists the published comments of all revisions of a change, grouped by file path.",
+        "description": "Lists the published comments of all revisions of the change.\n\nReturns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path, and the comments for each path are sorted by patch set number. Each comment has the `patch_set` and `author` fields set.\n\nIf the `enable-context` request parameter is set to true, the comment entries will contain a list of ContextLine containing the lines of the source file where the comment was written.\n\nThe `context-padding` request parameter can be used to specify an extra number of context lines to be added before and after the comment range. This parameter only works if `enable-context` is set to true.",
         "tags": [
           "changes"
         ],
@@ -3928,7 +3928,7 @@
       "post": {
         "operationId": "postChangesChangeIdCustomKeyedValues",
         "summary": "Set Custom Keyed Values",
-        "description": "Adds and/or removes custom keyed values from a change.",
+        "description": "Adds and/or removes custom keyed values from a change.\n\nThe custom keyed values to add or remove must be provided in the request body inside a CustomKeyedValuesInput entity.\n\nNote that custom keyed values are expected to be small in both key and value. A typical use-case would be storing the ID to some external system, in which case the key would be something unique to that system and the value would be the ID.",
         "tags": [
           "changes"
         ],
@@ -3989,7 +3989,7 @@
       "get": {
         "operationId": "getChangesChangeIdDetail",
         "summary": "Get change detail",
-        "description": "Retrieves a change with labels, detailed labels, detailed accounts, reviewer updates, and messages.",
+        "description": "Retrieves a change with labels, detailed labels, detailed accounts, reviewer updates, and messages.\n\nAdditional fields can be obtained by adding `o` parameters, each option requires more database lookups and slows down the query response time to the client so they are generally disabled by default. Fields are described in Query Changes.",
         "tags": [
           "changes"
         ],
@@ -4041,7 +4041,7 @@
       "get": {
         "operationId": "getChangesChangeIdDrafts",
         "summary": "List Change Drafts",
-        "description": "Lists the draft comments of all revisions of the change that belong to the calling user.",
+        "description": "Lists the draft comments of all revisions of the change that belong to the calling user.\n\nReturns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path, and the comments for each path are sorted by patch set number. Each comment has the `patch_set` field set, and no `author`.\n\nThe `enable-context` and `context-padding` request parameters can be used to request comment context. See List Change Comments for more details.",
         "tags": [
           "changes"
         ],
@@ -4166,7 +4166,7 @@
       "post": {
         "operationId": "postChangesChangeIdEdit",
         "summary": "Restore file content or rename files in Change Edit",
-        "description": "Creates empty change edit, restores file content or renames files in change edit. The request body needs to include a ChangeEditInput entity when a file within change edit should be restored or old and new file names to rename a file.",
+        "description": "Creates empty change edit, restores file content or renames files in change edit. The request body needs to include a ChangeEditInput entity when a file within change edit should be restored or old and new file names to rename a file.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user's preferred email will be used.",
         "tags": [
           "changes"
         ],
@@ -4231,7 +4231,7 @@
       "get": {
         "operationId": "getChangesChangeIdEditChangeEditId",
         "summary": "Retrieve file content from Change Edit",
-        "description": "Retrieves content of a file from a change edit.",
+        "description": "Retrieves content of a file from a change edit.\n\nAlternatively, if the only value of the Accept request header is `application/json` the content is returned as JSON string and `X-FYI-Content-Encoding` is set to `json`.",
         "tags": [
           "changes"
         ],
@@ -4283,7 +4283,7 @@
       "put": {
         "operationId": "putChangesChangeIdEditChangeEditId",
         "summary": "Change file content in Change Edit",
-        "description": "Put content of a file to a change edit.",
+        "description": "Put content of a file to a change edit.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user's preferred email will be used.",
         "tags": [
           "changes"
         ],
@@ -4364,7 +4364,7 @@
       "delete": {
         "operationId": "deleteChangesChangeIdEditChangeEditId",
         "summary": "Delete file in Change Edit",
-        "description": "Deletes a file from a change edit. This deletes the file from the repository completely. This is not the same as reverting or restoring a file to its previous contents.",
+        "description": "Deletes a file from a change edit. This deletes the file from the repository completely. This is not the same as reverting or restoring a file to its previous contents.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user's preferred email will be used.",
         "tags": [
           "changes"
         ],
@@ -4484,7 +4484,7 @@
       "put": {
         "operationId": "putChangesChangeIdEditIdentity",
         "summary": "Change author or committer identity in Change Edit",
-        "description": "Modify author or committer identity. The request body needs to include a ChangeEditIdentityInput entity. Either name or email must be provided. type must be either AUTHOR or COMMITTER.",
+        "description": "Modify author or committer identity. The request body needs to include a ChangeEditIdentityInput entity. Either `name` or `email` must be provided. `type` must be either `AUTHOR` or `COMMITTER`.",
         "tags": [
           "changes"
         ],
@@ -4523,7 +4523,7 @@
       "get": {
         "operationId": "getChangesChangeIdEditMessage",
         "summary": "Retrieve commit message from Change Edit or current patch set of the change",
-        "description": "Retrieves commit message from change edit.",
+        "description": "Retrieves commit message from change edit.\n\nIf the `base` parameter is set to true, the returned message is from the revision that the edit is based on.",
         "tags": [
           "changes"
         ],
@@ -4564,7 +4564,7 @@
       "put": {
         "operationId": "putChangesChangeIdEditMessage",
         "summary": "Change commit message in Change Edit",
-        "description": "Modify commit message. The request body needs to include a ChangeEditMessageInput entity.",
+        "description": "Modify commit message. The request body needs to include a ChangeEditMessageInput entity.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user's preferred email will be used.",
         "tags": [
           "changes"
         ],
@@ -4606,7 +4606,7 @@
       "post": {
         "operationId": "postChangesChangeIdEditPublish",
         "summary": "Publish Change Edit",
-        "description": "Promotes change edit to a regular patch set.",
+        "description": "Promotes change edit to a regular patch set.\n\nOptions can be provided in the request body as a PublishChangeEditInput entity.",
         "tags": [
           "changes"
         ],
@@ -4648,7 +4648,7 @@
       "post": {
         "operationId": "postChangesChangeIdEditRebase",
         "summary": "Rebase Change Edit",
-        "description": "Rebases change edit on top of latest patch set.",
+        "description": "Rebases change edit on top of latest patch set.\n\nOptionally, input parameters may be specified in the request body as a RebaseChangeEditInput entity.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user's preferred email will be used.\n\nWhen the change edit is already based on top of the latest patch set, the response code is \"`409 Conflict`\".",
         "tags": [
           "changes"
         ],
@@ -4694,7 +4694,7 @@
       "get": {
         "operationId": "getChangesChangeIdFlows",
         "summary": "List Flows",
-        "description": "Lists the flows of a change that are visible to the caller.",
+        "description": "Lists the flows of a change that are visible to the caller.\n\nAs result a list of FlowInfo entries is returned.\n\nThe order of the returned flows is stable, but depends on the flow service implementation.\n\nFlows that are not visible to the caller are omitted from the result. Which permissions are required to see a flow depends on the flow service implementation.\n\nIf no flow service is bound (i.e. if no plugin that provides a flow service is installed) `405 Method Not Allowed` is returned.",
         "tags": [
           "changes"
         ],
@@ -4727,7 +4727,7 @@
       "post": {
         "operationId": "postChangesChangeIdFlows",
         "summary": "Create Flow",
-        "description": "Creates a flow on the change.",
+        "description": "Creates a flow on the change.\n\nThe flow input must be provided as a FlowInput entity in the request body.\n\nIf the caller is not allowed to create the flow `403 Forbidden` is returned. Which permissions are required for creating a flow depends on the flow service implementation.\n\nIf no flow service is bound (i.e. if no plugin that provides a flow service is installed) `405 Method Not Allowed` is returned.",
         "tags": [
           "changes"
         ],
@@ -4786,7 +4786,7 @@
       "get": {
         "operationId": "getChangesChangeIdFlowsActions",
         "summary": "List Flows Actions",
-        "description": "Lists the flows actions that are configured for the given change.",
+        "description": "Lists the flows actions that are configured for the given change.\n\nAs result a list of FlowActionTypeInfo entries is returned.",
         "tags": [
           "changes"
         ],
@@ -4826,7 +4826,7 @@
       "get": {
         "operationId": "getChangesChangeIdFlowsFlowId",
         "summary": "Get Flow",
-        "description": "Gets a flow on the change.",
+        "description": "Gets a flow on the change.\n\nIf the flow exists, but is not visible to the caller `404 Not Found` is returned. Which permissions are required to see a flow depends on the flow service implementation.\n\nIf no flow service is bound (i.e. if no plugin that provides a flow service is installed) `405 Method Not Allowed` is returned.",
         "tags": [
           "changes"
         ],
@@ -4864,7 +4864,7 @@
       "delete": {
         "operationId": "deleteChangesChangeIdFlowsFlowId",
         "summary": "Delete Flow",
-        "description": "Delete a flow on the change.",
+        "description": "Delete a flow on the change.\n\nIf the flow exists, but is not visible to the caller `404 Not Found` is returned.\n\nIf the caller can see the flow but is not allowed to delete it `403 Forbidden` is returned. Which permissions are required to delete a flow depends on the flow service implementation.\n\nIf no flow service is bound (i.e. if no plugin that provides a flow service is installed) `405 Method Not Allowed` is returned.",
         "tags": [
           "changes"
         ],
@@ -4934,7 +4934,7 @@
       "post": {
         "operationId": "postChangesChangeIdHashtags",
         "summary": "Set Hashtags",
-        "description": "Adds and/or removes hashtags from a change.",
+        "description": "Adds and/or removes hashtags from a change.\n\nThe hashtags to add or remove must be provided in the request body inside a HashtagsInput entity.",
         "tags": [
           "changes"
         ],
@@ -5058,7 +5058,7 @@
       "get": {
         "operationId": "getChangesChangeIdIsFlowsEnabled",
         "summary": "Is Flows Enabled",
-        "description": "Returns whether flows are enabled for this change.",
+        "description": "Returns whether flows are enabled for this change.\n\nAs result an IsFlowsEnabledInfo entity is returned.",
         "tags": [
           "changes"
         ],
@@ -5093,7 +5093,7 @@
       "post": {
         "operationId": "postChangesChangeIdMerge",
         "summary": "Create Merge Patch Set For Change",
-        "description": "Update an existing change by using a MergePatchSetInput entity.",
+        "description": "Update an existing change by using a MergePatchSetInput entity.\n\nGerrit will create a merge commit based on the information of MergePatchSetInput and add a new patch set to the change corresponding to the new merge commit.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user's preferred email will be used.",
         "tags": [
           "changes"
         ],
@@ -5166,7 +5166,7 @@
       "get": {
         "operationId": "getChangesChangeIdMessage",
         "summary": "Get Commit Message",
-        "description": "Returns the commit message of the change (from the current patch set).",
+        "description": "Returns the commit message of the change (from the current patch set).\n\nThe commit message is returned as a CommitMessageInfo entity.\n\nResponse",
         "tags": [
           "changes"
         ],
@@ -5196,7 +5196,7 @@
       "put": {
         "operationId": "putChangesChangeIdMessage",
         "summary": "Set Commit Message",
-        "description": "Creates a new patch set with a new commit message.",
+        "description": "Creates a new patch set with a new commit message.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user's preferred email will be used.\n\nThe new commit message must be provided in the request body inside a CommitMessageInput entity. If a Change-Id footer is specified, it must match the current Change-Id footer. If the Change-Id footer is absent, the current Change-Id is added to the message.\n\nAn email will be sent using the \"newpatchset\" template.\n\n[options=\"header\",cols=\"1,1\"]",
         "tags": [
           "changes"
         ],
@@ -5245,7 +5245,7 @@
       "get": {
         "operationId": "getChangesChangeIdMessages",
         "summary": "List change messages",
-        "description": "Lists the messages of a change as ChangeMessageInfo entities.",
+        "description": "Lists all the messages of a change including detailed account information.",
         "tags": [
           "changes"
         ],
@@ -5356,7 +5356,7 @@
       "delete": {
         "operationId": "deleteChangesChangeIdMessagesChangeMessageId",
         "summary": "Delete Change Message",
-        "description": "'POST /changes/\\{change-id\\}/messages/\\{change-message-id\\}/delete' --",
+        "description": "'POST /changes/\\{change-id\\}/messages/\\{change-message-id\\}/delete'\n\nDeletes a change message by replacing the change message with a new message, which contains the name of the user who deleted the change message and the reason why it was deleted. The reason can be provided in the request body as a DeleteChangeMessageInput entity.\n\nNote that only users with the Administrate Server global capability are permitted to delete a change message.",
         "tags": [
           "changes"
         ],
@@ -5396,7 +5396,7 @@
       "post": {
         "operationId": "postChangesChangeIdMessagesChangeMessageIdDelete",
         "summary": "Delete Change Message",
-        "description": "Deletes a change message by replacing the change message with a new message, which contains the name of the user who deleted the change message and the reason why it was deleted. The reason can be provided in the request body as a DeleteChangeMessageInput entity.",
+        "description": "Deletes a change message by replacing the change message with a new message, which contains the name of the user who deleted the change message and the reason why it was deleted. The reason can be provided in the request body as a DeleteChangeMessageInput entity.\n\nNote that only users with the Administrate Server global capability are permitted to delete a change message.",
         "tags": [
           "changes"
         ],
@@ -5470,7 +5470,7 @@
       "get": {
         "operationId": "getChangesChangeIdMetaDiff",
         "summary": "Get Meta Diff",
-        "description": "Retrieves the difference between two historical states of a change by specifying the old=SHA-1 and the meta=SHA-1 parameters.",
+        "description": "Retrieves the difference between two historical states of a change by specifying the `old=SHA-1` and the `meta=SHA-1` parameters.\n\nIf the `old` parameter is not provided, the parent of the `meta` SHA-1 is used. If the `meta` parameter is not provided, the current state of the change is used. If neither are provided, the difference between the current state of the change and its previous state is returned.\n\nAdditional fields can be obtained by adding `o` parameters, analogous to Get Change, and the same concerns for Get Change hold for this endpoint too. Fields are described in Query Changes.\n\nIf the provided SHA-1 for `meta` is not reachable as a NoteDb state, the status code 412 is returned. If the SHA-1 for `old` is not reachable, the difference between the change at state `meta` and an empty change is returned.",
         "tags": [
           "changes"
         ],
@@ -5533,7 +5533,7 @@
       "post": {
         "operationId": "postChangesChangeIdMove",
         "summary": "Move change",
-        "description": "Moves a change to another branch, given by a MoveInput entity.",
+        "description": "Move a change.\n\nThe destination branch must be provided in the request body inside a MoveInput entity. Only veto votes that are blocking the change from submission are moved to the destination branch by default.",
         "tags": [
           "changes"
         ],
@@ -5600,7 +5600,7 @@
       "post": {
         "operationId": "postChangesChangeIdPatchApply",
         "summary": "Create patch-set from patch",
-        "description": "Creates a new patch set on a destination change from the provided patch.",
+        "description": "Creates a new patch set on a destination change from the provided patch.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user's preferred email will be used.\n\nThe patch must be provided in the request body, inside a ApplyPatchPatchSetInput entity.\n\nIf a base commit is given, the patch is applied on top of it. Otherwise, the patch is applied on top of the target change's original parent.\n\nApplying the patch will fail if the destination change is closed, or in case of any conflicts.",
         "tags": [
           "changes"
         ],
@@ -5665,7 +5665,7 @@
       "post": {
         "operationId": "postChangesChangeIdPrivate",
         "summary": "Mark Private",
-        "description": "Marks the change to be private. Only open changes can be marked private. Changes may only be marked private by the owner or site administrators.",
+        "description": "Marks the change to be private. Only open changes can be marked private. Changes may only be marked private by the owner or site administrators.\n\nA message can be specified in the request body inside a PrivateInput entity.\n\nIf the change was already private the response is \"`200 OK`\".",
         "tags": [
           "changes"
         ],
@@ -5795,7 +5795,7 @@
       "get": {
         "operationId": "getChangesChangeIdPureRevert",
         "summary": "Get Pure Revert",
-        "description": "Check if the given change is a pure revert of the change it references in revertOf. Optionally, the query parameter o can be passed in to specify a commit (SHA-1 in 40 digit hex representation) to check against. It takes precedence over revertOf. If the change has no reference in revertOf, the parameter is mandatory.",
+        "description": "Check if the given change is a pure revert of the change it references in `revertOf`. Optionally, the query parameter `o` can be passed in to specify a commit (SHA-1 in 40 digit hex representation) to check against. It takes precedence over `revertOf`. If the change has no reference in `revertOf`, the parameter is mandatory.\n\nAs response a PureRevertInfo entity is returned.",
         "tags": [
           "changes"
         ],
@@ -5886,7 +5886,7 @@
       "post": {
         "operationId": "postChangesChangeIdReady",
         "summary": "Set Ready-For-Review",
-        "description": "Marks the change as ready for review (set WIP property to false). Changes may only be marked ready by the owner, project owners or site administrators.",
+        "description": "Marks the change as ready for review (set WIP property to false). Changes may only be marked ready by the owner, project owners or site administrators.\n\nActivates notifications of reviewer. The request body does not need to include a WorkInProgressInput entity if no review comment is added.\n\nMarking a change ready for review also adds all of the reviewers of the change to the attention set.",
         "tags": [
           "changes"
         ],
@@ -5935,7 +5935,7 @@
       "post": {
         "operationId": "postChangesChangeIdRebase",
         "summary": "Rebase change",
-        "description": "Rebases a change onto a new base, given by a RebaseInput entity.",
+        "description": "Rebases a change.\n\nFor merge commits always the first parent is rebased. This means the new base becomes the first parent of the rebased merge commit while the second parent stays intact.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user's preferred email will be used.\n\nOptionally, the parent revision can be changed to another patch set through the RebaseInput entity.\n\nRebasing a change is allowed for the change owner, users with the Rebase permission and users with the Submit permission.\n\npermission (only if the user is not the change owner)\n\npermission (only if the commit author is forged)\n\npermission (only if the commit author is the server identity)\n\nThe same permissions were required for the upload of the original patch set. This means if the rebase is done on behalf of the uploader these permission checks should just pass, unless the uploader lost permissions after the upload of the original patch set. In this case rebasing on behalf of the uploader is not possible and a normal rebase (on behalf of the rebaser) must be done, which means that the rebaser becomes the uploader and takes over the change. If self approvals are disallowed, this means that the rebaser can no longer approve the change (as approvals of the uploader are ignored).",
         "tags": [
           "changes"
         ],
@@ -5981,7 +5981,7 @@
       "post": {
         "operationId": "postChangesChangeIdRebaseChain",
         "summary": "Rebase Chain",
-        "description": "Rebases an ancestry chain of changes.",
+        "description": "Rebases an ancestry chain of changes.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user's preferred email will be used.\n\nThe operated change is treated as the chain tip. All unsubmitted ancestors are rebased.\n\nRequires a linear ancestry relation (single parenting throughout the chain).\n\nOptionally, the parent revision (of the oldest ancestor to be rebased) can be changed to another change, revision or branch through the RebaseInput entity.\n\nProviding a `committer_email` through the RebaseInput entity is not supported when rebasing a chain.\n\nIf the chain is outdated, i.e., there's a change that depends on an old revision of its parent, the result is the same as individually rebasing all outdated changes on top of their parent's latest revision before running the rebase chain action.",
         "tags": [
           "changes"
         ],
@@ -6027,7 +6027,7 @@
       "post": {
         "operationId": "postChangesChangeIdRestore",
         "summary": "Restore change",
-        "description": "Restores an abandoned change.",
+        "description": "Restores a change.\n\nThe request body does not need to include a RestoreInput entity if no review comment is added.",
         "tags": [
           "changes"
         ],
@@ -6096,7 +6096,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevert",
         "summary": "Revert Change",
-        "description": "Reverts a change.",
+        "description": "Reverts a change.\n\nThe subject of the newly created change will be 'Revert \"<subject-of-reverted-change>\"'. If the subject of the change reverted is above 63 characters, it will be cut down to 59 characters with \"...\" in the end.\n\nThe request body does not need to include a RevertInput entity if no review comment is added.",
         "tags": [
           "changes"
         ],
@@ -6165,7 +6165,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevertSubmission",
         "summary": "Revert Submission",
-        "description": "Creates open revert changes for all of the changes of a certain submission.",
+        "description": "Creates open revert changes for all of the changes of a certain submission.\n\nThe subject of each revert change will be 'Revert \"<subject-of-reverted-change\"'. If the subject is above 60 characters, the subject will be cut to 56 characters with \"...\" in the end. However, whenever reverting the submission of a revert submission, the subject will be shortened from 'Revert \"Revert \"<subject-of-reverted-change\"\"' to 'Revert^2 \"<subject-of-reverted-change\"'. Also, for every future revert submission, the only difference in the subject will be the number of the revert (instead of Revert^2 the subject will change to Revert^3 and so on). There are no guarantees about the subjects if the users change the default subjects.\n\nDetails for the revert can be specified in the request body inside a RevertInput The topic of all created revert changes will be `revert-{submission_id}-{random_string_of_size_10}`.\n\nThe changes will not be rebased on onto the destination branch so the users may still have to manually rebase them to resolve conflicts and make them submittable.\n\nHowever, the changes that have the same project and branch will be rebased on top of each other. E.g, the first revert change will have the original change as a parent, and the second revert change will have the first revert change as a parent.\n\nThere is one special case that involves merge commits; if a user has multiple changes in the same project and branch, but not in the same change series, those changes can still get submitted together if they have the same topic and `change.submitWholeTopic` in gerrit.config is set to true. In the case, Gerrit may create merge commits on submit (depending on the submit types of the project). The first parent for the reverts will be the most recent merge commit that was created by Gerrit to merge the different change series into the target branch.",
         "tags": [
           "changes"
         ],
@@ -6256,7 +6256,7 @@
       "get": {
         "operationId": "getChangesChangeIdReviewers",
         "summary": "List reviewers",
-        "description": "Lists the reviewers of a change as ReviewerInfo entities.",
+        "description": "Lists the reviewers of a change.\n\nAs result a list of ReviewerInfo entries is returned.",
         "tags": [
           "changes"
         ],
@@ -6309,7 +6309,7 @@
       "post": {
         "operationId": "postChangesChangeIdReviewers",
         "summary": "Add Reviewer",
-        "description": "Adds one user or all members of one group as reviewer to the change.",
+        "description": "Adds one user or all members of one group as reviewer to the change.\n\nNOTE: Adding multiple reviewers at once is possible via the Set Review REST endpoint.\n\nThe reviewer to be added to the change must be provided in the request body as a ReviewerInput entity.\n\nUsers can be moved from reviewer to CC and vice versa. This means if a user is added as CC that is already a reviewer on the change, the reviewer state of that user is updated to CC. If a user that is already a CC on the change is added as reviewer, the reviewer state of that user is updated to reviewer.\n\nAdding a new reviewer also adds that reviewer to the attention set, unless the change is work in progress. Also, moving a reviewer to CC removes that user from the attention set.\n\nAn email will be sent using the \"newchange\" template.\n\n[options=\"header\",cols=\"1,1,1\"]",
         "tags": [
           "changes"
         ],
@@ -6368,7 +6368,7 @@
       "get": {
         "operationId": "getChangesChangeIdReviewersReviewerId",
         "summary": "Get Reviewer",
-        "description": "Retrieves a reviewer of a change.",
+        "description": "Retrieves a reviewer of a change.\n\nAs response a ReviewerInfo entity is returned that describes the reviewer.",
         "tags": [
           "changes"
         ],
@@ -6418,7 +6418,7 @@
       "delete": {
         "operationId": "deleteChangesChangeIdReviewersReviewerId",
         "summary": "Delete Reviewer",
-        "description": "'POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete' --",
+        "description": "'POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete'\n\nDeletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.",
         "tags": [
           "changes"
         ],
@@ -6460,7 +6460,7 @@
       "post": {
         "operationId": "postChangesChangeIdReviewersReviewerIdDelete",
         "summary": "Delete Reviewer",
-        "description": "Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.",
+        "description": "Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.\n\nAn email will be sent using the \"deleteReviewer\" template. If deleting the reviewer resulted in one or more approvals being removed, then the deleted reviewer will also receive a notification (unless notify=NONE).\n\n[options=\"header\",cols=\"1,5\"]",
         "tags": [
           "changes"
         ],
@@ -6553,7 +6553,7 @@
       "delete": {
         "operationId": "deleteChangesChangeIdReviewersReviewerIdVotesVoteId",
         "summary": "Delete Vote",
-        "description": "'POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete' --",
+        "description": "'POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete'\n\nDeletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.\n\nIf another user removed a user's vote, the user with the deleted vote will be added to the attention set.\n\nNote, removing votes is generally disallowed for merged changes as this could remove approvals that were necessary for the submission and it's confusing to see a merged change which doesn't have the necessary approvals to fulfill the submit requirements.\n\nSee the description of the Remove Label permission for when users are allowed to remove votes.\n\n* '204 No Content' if the vote is deleted successfully; * '404 Not Found' when the vote to be deleted is zero or not present. * '409 Conflict' when the change is merged and hence deleting votes is not allowed",
         "tags": [
           "changes"
         ],
@@ -6608,7 +6608,7 @@
       "post": {
         "operationId": "postChangesChangeIdReviewersReviewerIdVotesVoteIdDelete",
         "summary": "Delete Vote",
-        "description": "Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.",
+        "description": "Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.\n\nIf another user removed a user's vote, the user with the deleted vote will be added to the attention set.\n\nNote, removing votes is generally disallowed for merged changes as this could remove approvals that were necessary for the submission and it's confusing to see a merged change which doesn't have the necessary approvals to fulfill the submit requirements.\n\nSee the description of the Remove Label permission for when users are allowed to remove votes.\n\n* '204 No Content' if the vote is deleted successfully; * '404 Not Found' when the vote to be deleted is zero or not present. * '409 Conflict' when the change is merged and hence deleting votes is not allowed",
         "tags": [
           "changes"
         ],
@@ -6812,7 +6812,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdActions",
         "summary": "Get Revision Actions",
-        "description": "Retrieves revision actions of the revision of a change.",
+        "description": "Retrieves revision actions of the revision of a change.\n\nThe response includes an `aiReview` entry only when the caller's `aiReview` permission is denied for the change. The entry is omitted when the permission is allowed (default) or when the permission backend errors; absence is treated by the UI as \"allowed\", preserving backwards compatibility with servers that do not emit the entry.\n\nThe response is a flat map of possible revision REST endpoint names mapped to their ActionInfo.",
         "tags": [
           "changes"
         ],
@@ -6869,7 +6869,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdArchive",
         "summary": "Get Archive",
-        "description": "Retrieves an archive of the files in a revision.",
+        "description": "Retrieves an archive of the files in a revision.\n\nThe archive format is specified with the `format` request parameter. The supported formats depend on the server configuration; typical values are `tgz`, `tar`, `tbz2` and `txz`. The response body is the binary content of the archive.",
         "tags": [
           "changes"
         ],
@@ -6917,7 +6917,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevisionsRevisionIdCherrypick",
         "summary": "Cherry-pick revision",
-        "description": "Cherry-picks a revision to a destination branch, given by a CherryPickInput entity.",
+        "description": "Cherry picks a revision to a destination branch.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the original revision, the same email will be used as the committer email in the new patch set; otherwise, the user's preferred email will be used.\n\nTo cherry pick a commit with no change-id associated with it, see CherryPickCommit.\n\nThe commit message and destination branch must be provided in the request body inside a CherryPickInput entity. If the commit message does not specify a Change-Id, a new one is picked for the destination change.\n\nWhen cherry-picking a change into a branch that already contains the Change-Id that we want to cherry-pick, the cherry-pick will create a new patch-set on the destination's branch's appropriate Change-Id. If the change is closed on the destination branch, the cherry-pick will fail.",
         "tags": [
           "changes"
         ],
@@ -6993,7 +6993,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdComments",
         "summary": "List revision comments",
-        "description": "Lists the published comments of a revision, grouped by file path.",
+        "description": "Lists the published comments of a revision.\n\nAs result a map is returned that maps the file path to a list of CommentInfo entries. The entries in the map are sorted by file path and only include file (or inline) comments. Use the Get Change Detail endpoint to retrieve the general change message (or comment).",
         "tags": [
           "changes"
         ],
@@ -7124,7 +7124,7 @@
       "delete": {
         "operationId": "deleteChangesChangeIdRevisionsRevisionIdCommentsCommentId",
         "summary": "Delete Comment",
-        "description": "'POST /changes/\\{change-id\\}/revisions/\\{revision-id\\}/comments/\\{comment-id\\}/delete' --",
+        "description": "'POST /changes/\\{change-id\\}/revisions/\\{revision-id\\}/comments/\\{comment-id\\}/delete'\n\nDeletes a published comment of a revision. Instead of deleting the whole comment, this endpoint just replaces the comment's message with a new message, which contains the name of the user who deletes the comment and the reason why it's deleted.\n\nThis endpoint also marks the comment as resolved since deleted comments are not actionable.\n\nNote that only users with the Administrate Server global capability are permitted to delete a comment.",
         "tags": [
           "changes"
         ],
@@ -7186,7 +7186,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevisionsRevisionIdCommentsCommentIdDelete",
         "summary": "Delete Comment",
-        "description": "Deletes a published comment of a revision. Instead of deleting the whole comment, this endpoint just replaces the comment's message with a new message, which contains the name of the user who deletes the comment and the reason why it's deleted.",
+        "description": "Deletes a published comment of a revision. Instead of deleting the whole comment, this endpoint just replaces the comment's message with a new message, which contains the name of the user who deletes the comment and the reason why it's deleted.\n\nThis endpoint also marks the comment as resolved since deleted comments are not actionable.\n\nNote that only users with the Administrate Server global capability are permitted to delete a comment.",
         "tags": [
           "changes"
         ],
@@ -7268,7 +7268,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdCommit",
         "summary": "Get commit",
-        "description": "Retrieves the commit of a revision as a CommitInfo entity.",
+        "description": "Retrieves a parsed commit of a revision.\n\nAdding query parameter `links` (for example `/changes/.../commit?links`) returns a CommitInfo with the additional field `web_links`.",
         "tags": [
           "changes"
         ],
@@ -7338,7 +7338,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdDescription",
         "summary": "Get Description",
-        "description": "Retrieves the description of a patch set.",
+        "description": "Retrieves the description of a patch set.\n\nIf the patch set does not have a description an empty string is returned.",
         "tags": [
           "changes"
         ],
@@ -7376,7 +7376,7 @@
       "put": {
         "operationId": "putChangesChangeIdRevisionsRevisionIdDescription",
         "summary": "Set Description",
-        "description": "Sets the description of a patch set.",
+        "description": "Sets the description of a patch set.\n\nThe new description must be provided in the request body inside a DescriptionInput entity.",
         "tags": [
           "changes"
         ],
@@ -7436,7 +7436,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdDrafts",
         "summary": "List draft comments",
-        "description": "Lists the draft comments of the calling user on a revision, grouped by file path.",
+        "description": "Lists the draft comments of a revision that belong to the calling user.\n\nReturns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path.",
         "tags": [
           "changes"
         ],
@@ -7497,7 +7497,7 @@
       "put": {
         "operationId": "putChangesChangeIdRevisionsRevisionIdDrafts",
         "summary": "Create Draft",
-        "description": "Creates a draft comment on a revision.",
+        "description": "Creates a draft comment on a revision.\n\nThe new draft comment must be provided in the request body inside a CommentInput entity.",
         "tags": [
           "changes"
         ],
@@ -7611,7 +7611,7 @@
       "put": {
         "operationId": "putChangesChangeIdRevisionsRevisionIdDraftsDraftCommentId",
         "summary": "Update Draft",
-        "description": "Updates a draft comment on a revision.",
+        "description": "Updates a draft comment on a revision.\n\nThe new draft comment must be provided in the request body inside a CommentInput entity.\n\nIf `path` is omitted, the draft keeps its file, line, range and side, and only the provided fields are changed. `fix_suggestions` that are not provided are removed.",
         "tags": [
           "changes"
         ],
@@ -7719,7 +7719,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdFiles",
         "summary": "List files",
-        "description": "Lists the files that were added, modified, or deleted in a revision.",
+        "description": "Lists the files that were modified, added or deleted in a revision.",
         "tags": [
           "changes"
         ],
@@ -7804,7 +7804,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdFilesFileIdBlame",
         "summary": "Get Blame",
-        "description": "Gets the blame of a file from a certain revision.",
+        "description": "Gets the blame of a file from a certain revision.\n\nThe `base` parameter can be specified to control the base patch set from which the blame should be generated.\n\nIf a `.git-blame-ignore-revs` file is present at the root of the repository in the revision being blamed, the revisions listed in it are ignored when computing the blame.",
         "tags": [
           "changes"
         ],
@@ -7865,7 +7865,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdFilesFileIdContent",
         "summary": "Get Content",
-        "description": "Gets the content of a file from a certain revision.",
+        "description": "Gets the content of a file from a certain revision.\n\nThe optional, integer-valued `parent` parameter can be specified to request the named file from a parent commit of the specified revision. The value is the 1-based index of the parent's position in the commit object. If the parameter is omitted or the value is non-positive, the patch set is referenced.\n\nAlternatively, if the only value of the Accept request header is `application/json` the content is returned as JSON string and `X-FYI-Content-Encoding` is set to `json`.",
         "tags": [
           "changes"
         ],
@@ -7921,7 +7921,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdFilesFileIdDiff",
         "summary": "Get Diff",
-        "description": "Gets the diff of a file from a certain revision.",
+        "description": "Gets the diff of a file from a certain revision.\n\nThe `whitespace` parameter can be specified to control how whitespace differences are reported in the result. Valid values are `IGNORE_NONE`, `IGNORE_TRAILING`, `IGNORE_LEADING_AND_TRAILING` or `IGNORE_ALL`.",
         "tags": [
           "changes"
         ],
@@ -8029,7 +8029,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdFilesFileIdDownload",
         "summary": "Download Content",
-        "description": "Downloads the content of a file from a certain revision, in a safe format that poses no risk for inadvertent execution of untrusted code.",
+        "description": "Downloads the content of a file from a certain revision, in a safe format that poses no risk for inadvertent execution of untrusted code.\n\nIf the content type is defined as safe, the binary file content is returned verbatim. If the content type is not safe, the file is stored inside a ZIP file, containing a single entry with a random, unpredictable name having the same base and suffix as the true filename. The ZIP file is returned in verbatim binary form.\n\nSee Gerrit config documentation for information about safe file type configuration.\n\nThe HTTP resource Content-Type is dependent on the file type: the applicable type for safe files, or \"application/zip\" for unsafe files.\n\nThe optional, integer-valued `parent` parameter can be specified to request the named file from a parent commit of the specified revision. The value is the 1-based index of the parent's position in the commit object. If the parameter is omitted or the value non-positive, the patch set is referenced.\n\nFilenames are decorated with a suffix of `_new` for the current patch, `_old` for the only parent, or `_oldN` for the Nth parent of many.",
         "tags": [
           "changes"
         ],
@@ -8085,7 +8085,7 @@
       "put": {
         "operationId": "putChangesChangeIdRevisionsRevisionIdFilesFileIdReviewed",
         "summary": "Set Reviewed",
-        "description": "Marks a file of a revision as reviewed by the calling user.",
+        "description": "Marks a file of a revision as reviewed by the calling user.\n\nIf the file was already marked as reviewed by the calling user the response is \"`200 OK`\".",
         "tags": [
           "changes"
         ],
@@ -8182,7 +8182,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevisionsRevisionIdFixApply",
         "summary": "Apply Provided Fix",
-        "description": "Applies a list of FixReplacementInfo loaded from the ApplyProvidedFixInput entity. The fixes are passed as part of the request body. The application of the fixes creates a new change edit. Apply Provided Fix can only be applied on the current patchset.",
+        "description": "Applies a list of <<fix-replacement-info,FixReplacementInfo>> loaded from the <<apply-provided-fix-input,ApplyProvidedFixInput>> entity. The fixes are passed as part of the request body. The application of the fixes creates a new change edit. `Apply Provided Fix` can only be applied on the current patchset. To apply a fix that was suggested to a non-current patchset, set `originalPatchsetForFix` to a patchset number where the fix was suggested. When `originalPatchsetForFix` is set, gerrit generates a patch (using `fix-replacement-info` and `originalPatchsetForFix`) and then tries to apply it to the current patchset. If it is not possible to apply a patch, an error is returned (see below for the list of errors). If the provided fix modifies the commit message and the message was changed between `originalPatchsetForFix` and the current patchset, the request is rejected..\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user's preferred email will be used.",
         "tags": [
           "changes"
         ],
@@ -8277,7 +8277,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevisionsRevisionIdFixPreview",
         "summary": "Preview Provided fix",
-        "description": "Gets the diffs of all files for a list of FixReplacementInfo loaded from the ApplyProvidedFixInput entity. The fixes are passed as part of the request body. As response, a map of DiffInfo is returned that describes the diffs.",
+        "description": "Gets the diffs of all files for a list of <<fix-replacement-info,FixReplacementInfo>> loaded from the <<apply-provided-fix-input,ApplyProvidedFixInput>> entity. The fixes are passed as part of the request body. As response, a map of DiffInfo is returned that describes the diffs.\n\nEach DiffInfo is the differences between the patch set indicated by revision-id and a virtual patch set with the applied fix. No content on the server will be modified as part of this request.",
         "tags": [
           "changes"
         ],
@@ -8396,7 +8396,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevisionsRevisionIdFixesFixIdApply",
         "summary": "Apply Stored Fix",
-        "description": "Applies a suggested fix by creating a change edit which includes the modifications indicated by the fix suggestion. If a change edit already exists, it will be updated accordingly.",
+        "description": "Applies a suggested fix by creating a change edit which includes the modifications indicated by the fix suggestion. If a change edit already exists, it will be updated accordingly. A fix can only be applied if no change edit exists and the fix refers to the current patch set, or the fix refers to the patch set on which the change edit is based.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user's preferred email will be used.",
         "tags": [
           "changes"
         ],
@@ -8444,7 +8444,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdFixesFixIdPreview",
         "summary": "Preview Stored Fix",
-        "description": "Gets the diffs of all files for a certain \\{fix-id\\}. As response, a map of DiffInfo entities is returned that describes the diffs.",
+        "description": "Gets the diffs of all files for a certain <<fix-id,\\{fix-id\\}>>. As response, a map of DiffInfo entities is returned that describes the diffs.\n\nEach DiffInfo is the differences between the patch set indicated by revision-id and a virtual patch set with the applied fix.",
         "tags": [
           "changes"
         ],
@@ -8495,7 +8495,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdMergeable",
         "summary": "Get mergeable",
-        "description": "Returns whether a revision can be merged into the destination branch as a MergeableInfo entity.",
+        "description": "Gets the method the server will use to submit (merge) the change and an indicator if the change is currently mergeable.",
         "tags": [
           "changes"
         ],
@@ -8545,7 +8545,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdMergelist",
         "summary": "Get Merge List",
-        "description": "Returns the list of commits that are being integrated into a target branch by a merge commit. By default the first parent is assumed to be uninteresting. By using the parent option another parent can be set as uninteresting (parents are 1-based).",
+        "description": "Returns the list of commits that are being integrated into a target branch by a merge commit. By default the first parent is assumed to be uninteresting. By using the `parent` option another parent can be set as uninteresting (parents are 1-based).\n\nThe list of commits is returned as a list of CommitInfo entities. Web links are only included if the `links` option was set.",
         "tags": [
           "changes"
         ],
@@ -8627,7 +8627,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdPatch",
         "summary": "Get patch",
-        "description": "Returns the formatted patch of a revision (base64-encoded unless the raw content type is requested).",
+        "description": "Gets the formatted patch for one revision.\n\nAdding query parameter `zip` (for example `/changes/.../patch?zip`) returns the patch as a single file inside of a ZIP archive. Clients can expand the ZIP to obtain the plain text patch, avoiding the need for a base64 decoding step. This option implies `download`.\n\nAdding query parameter `raw` (for example `/changes/.../patch?raw`) will return the patch as a plain-text patch file.\n\nQuery parameter `download` (e.g. `/changes/.../patch?download`) will suggest the browser save the patch as `commitsha1.diff.base64`, for later processing by command line tools.\n\nIf the `path` parameter is set, the returned content is a diff of the single file that the path refers to.\n\nIf the `parent` parameter is set, the value is used as the 1-based index of the parent's position in the commit object and the returned content is a diff compared to that parent.\n\nAdding query parameter `context` (e.g. `/changes/.../patch?context=10`) sets the number of context lines that are displayed in the patch. If the context is not set, the default of 3 is used. It can also be abbreviated as `U`.",
         "tags": [
           "changes"
         ],
@@ -8713,7 +8713,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdPortedComments",
         "summary": "List Ported Comments",
-        "description": "Ports comments of other revisions to the requested revision.",
+        "description": "Ports comments of other revisions to the requested revision.\n\nOnly comments added on earlier patchsets are ported. That set of comments is filtered even further due to some additional rules. Callers of this endpoint shouldn't rely on the exact logic of which comments are ported as that logic might change in the future. Instead, callers must be able to handle any smaller/larger set of comments returned by this endpoint.\n\nTypically, a comment thread is returned fully or excluded fully. However, draft comments are ignored and not returned via this endpoint.\n\nThe returned comments are organized in a map of file path to CommentInfo entries in the same fashion as for the List Revision Comments endpoint. The map is filled with the original comment attributes except for these attributes: `path`, `line`, and `range` point to the computed position in the target revision. If the exactly correct position can't be determined, those fields will be filled with the next best position. That can also mean not filling the `line` or `range` attribute anymore and thus converting the comment to a file comment (or even moving the comment to a different file or the patchset level). Callers of this endpoint must be able to deal with this and not rely on the original comment position.\n\nIt's possible that this endpoint returns different CommentInfo entries with the same comment UUID. This is not a bug but a feature. If a comment appears on a file which Gerrit recognizes as copied between patchsets, the ported version of this comment consists of two ported instances having the same UUID but different `file`/`line`/`range` positions. Callers must be able to handle this situation.\n\nRepeated calls of this endpoint might produce different results. Internal errors during the position computation are mapped to fallback locations for affected comments. Those errors might have vanished on later calls, upon which this endpoint returns the actually mapped position. In addition, comments can be deleted and draft comments can be published, upon which the set of ported comments may change.",
         "tags": [
           "changes"
         ],
@@ -8790,7 +8790,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdPortedDrafts",
         "summary": "List Ported Drafts",
-        "description": "Ports draft comments of other revisions to the requested revision.",
+        "description": "Ports draft comments of other revisions to the requested revision.\n\nThis endpoint behaves similarly to the List Ported Comments endpoint. With this endpoint, only draft comments of the calling user are ported, though. If a draft comment is a reply to a published comment, only the ported draft comment is returned.\n\nDepending on the filtering rules, it's possible that this endpoint returns a draft comment which is a reply to a comment thread which is not returned by the List Ported Comments endpoint. That's intended behavior. Callers must be able to handle this situation.\n\nDifferent than the List Ported Comments endpoint, the `author` of the returned comments is not filled for this endpoint as only comments of the calling user are returned.\n\nThis endpoint requires authentication.",
         "tags": [
           "changes"
         ],
@@ -8849,7 +8849,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevisionsRevisionIdRebase",
         "summary": "Rebase revision",
-        "description": "Rebases a revision onto a new base, given by a RebaseInput entity.",
+        "description": "Rebases a revision.\n\nOptionally, the parent revision can be changed to another patch set through the RebaseInput entity.",
         "tags": [
           "changes"
         ],
@@ -8903,7 +8903,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdRelated",
         "summary": "List related changes",
-        "description": "Lists the changes related to a revision by ancestry as a RelatedChangesInfo entity.",
+        "description": "Retrieves related changes of a revision. Related changes are changes that either depend on, or are dependencies of the revision.",
         "tags": [
           "changes"
         ],
@@ -8953,7 +8953,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdReview",
         "summary": "Get review",
-        "description": "Retrieves a change with the review-relevant fields (labels, messages) for a revision.",
+        "description": "Retrieves a review of a revision.",
         "tags": [
           "changes"
         ],
@@ -8991,7 +8991,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevisionsRevisionIdReview",
         "summary": "Set review",
-        "description": "Applies a review to a revision: labels, comments, and messages from a ReviewInput entity.",
+        "description": "Sets a review on a revision, optionally also publishing draft comments, setting labels, adding reviewers or CCs, and modifying the work in progress property.\n\nThe review must be provided in the request body as a ReviewInput entity.\n\nIf the labels are set, the user sending the request will automatically be added as a reviewer, otherwise (if they only commented) they are added to the CC list.\n\nPosting a review usually updates the attention set.\n\nA review cannot be set on a change edit. Trying to post a review for a change edit fails with `409 Conflict`.\n\nIf there are any errors returned for reviewers, the entire review request will be rejected with `400 Bad Request`. None of the entries will have the `reviewers` or `ccs` field set, and those which specifically failed will have the `errors` field set containing details of why they failed.\n\nAn email will be sent using the \"comment\" template.\n\nIf the top-level notify property is null or not set, then notification behavior depends on whether the change is WIP, whether it has started review, and whether the tag property is null.\n\nNOTE: If adding reviewers, the notify property of each ReviewerInput is *ignored*. Use the notify property of the top-level ReviewInput instead.\n\nFor the purposes of this table, *everyone* means *owner, reviewers, CCs, stars, and ALL_COMMENTS watchers*.\n\n[options=\"header\",cols=\"2,1,1,2,2\"]\n\nIf reviewers are added, then a second email will be sent using the \"newchange\" template. The notification logic for this email is the same as for Add Reviewer.\n\n[options=\"header\",cols=\"1,1,1\"]",
         "tags": [
           "changes"
         ],
@@ -9083,7 +9083,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdReviewers",
         "summary": "List Revision Reviewers",
-        "description": "Lists the reviewers of a revision.",
+        "description": "Lists the reviewers of a revision.\n\nPlease note that only the current revision is supported.\n\nAs result a list of ReviewerInfo entries is returned.",
         "tags": [
           "changes"
         ],
@@ -9144,7 +9144,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevisionsRevisionIdReviewers",
         "summary": "Add Reviewer",
-        "description": "Adds one user or all members of one group as reviewer to the change.",
+        "description": "Adds one user or all members of one group as reviewer to the change.\n\nNOTE: Adding multiple reviewers at once is possible via the Set Review REST endpoint.\n\nThe reviewer to be added to the change must be provided in the request body as a ReviewerInput entity.\n\nUsers can be moved from reviewer to CC and vice versa. This means if a user is added as CC that is already a reviewer on the change, the reviewer state of that user is updated to CC. If a user that is already a CC on the change is added as reviewer, the reviewer state of that user is updated to reviewer.\n\nAdding a new reviewer also adds that reviewer to the attention set, unless the change is work in progress. Also, moving a reviewer to CC removes that user from the attention set.\n\nAn email will be sent using the \"newchange\" template.\n\n[options=\"header\",cols=\"1,1,1\"]",
         "tags": [
           "changes"
         ],
@@ -9203,7 +9203,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdReviewersReviewerId",
         "summary": "Get Reviewer",
-        "description": "Retrieves a reviewer of a change.",
+        "description": "Retrieves a reviewer of a change.\n\nAs response a ReviewerInfo entity is returned that describes the reviewer.",
         "tags": [
           "changes"
         ],
@@ -9252,7 +9252,7 @@
       "delete": {
         "operationId": "deleteChangesChangeIdRevisionsRevisionIdReviewersReviewerId",
         "summary": "Delete Reviewer",
-        "description": "'POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete' --",
+        "description": "'POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete'\n\nDeletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.",
         "tags": [
           "changes"
         ],
@@ -9302,7 +9302,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevisionsRevisionIdReviewersReviewerIdDelete",
         "summary": "Delete Reviewer",
-        "description": "Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.",
+        "description": "Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.\n\nAn email will be sent using the \"deleteReviewer\" template. If deleting the reviewer resulted in one or more approvals being removed, then the deleted reviewer will also receive a notification (unless notify=NONE).\n\n[options=\"header\",cols=\"1,5\"]",
         "tags": [
           "changes"
         ],
@@ -9357,7 +9357,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdReviewersReviewerIdVotes",
         "summary": "List Revision Votes",
-        "description": "Lists the votes for a specific reviewer of the revision.",
+        "description": "Lists the votes for a specific reviewer of the revision.\n\nPlease note that only the current revision is supported.",
         "tags": [
           "changes"
         ],
@@ -9413,7 +9413,7 @@
       "delete": {
         "operationId": "deleteChangesChangeIdRevisionsRevisionIdReviewersReviewerIdVotesVoteId",
         "summary": "Delete Vote",
-        "description": "'POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete' --",
+        "description": "'POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete'\n\nDeletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.\n\nIf another user removed a user's vote, the user with the deleted vote will be added to the attention set.\n\nNote, removing votes is generally disallowed for merged changes as this could remove approvals that were necessary for the submission and it's confusing to see a merged change which doesn't have the necessary approvals to fulfill the submit requirements.\n\nSee the description of the Remove Label permission for when users are allowed to remove votes.\n\n* '204 No Content' if the vote is deleted successfully; * '404 Not Found' when the vote to be deleted is zero or not present. * '409 Conflict' when the change is merged and hence deleting votes is not allowed",
         "tags": [
           "changes"
         ],
@@ -9544,7 +9544,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdRobotcomments",
         "summary": "List Robot Comments",
-        "description": "Lists the robot comments of a revision.",
+        "description": "Lists the robot comments of a revision.\n\nAs result a map is returned that maps the file path to a list of CommentInfo entries. The entries in the map are sorted by file path.\n\n[NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the `fix_suggestions` field on CommentInfo instead.",
         "tags": [
           "changes"
         ],
@@ -9604,7 +9604,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdRobotcommentsRobotCommentId",
         "summary": "Get Robot Comment",
-        "description": "Retrieves a robot comment of a revision.",
+        "description": "Retrieves a robot comment of a revision.\n\nAs response a CommentInfo entity is returned.\n\n[NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the `fix_suggestions` field on CommentInfo instead.",
         "tags": [
           "changes"
         ],
@@ -9772,7 +9772,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevisionsRevisionIdTestSubmitRule",
         "summary": "Test Submit Rule",
-        "description": "Tests the submit_rule Prolog rule in the project, or the one given.",
+        "description": "Tests the submit_rule Prolog rule in the project, or the one given.\n\nRequest body may be either the Prolog code as `text/plain` or a RuleInput object. The query parameter `filters` may be set to `SKIP` to bypass parent project filters while testing a project-specific rule.",
         "tags": [
           "changes"
         ],
@@ -9844,7 +9844,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevisionsRevisionIdTestSubmitType",
         "summary": "Test Submit Type",
-        "description": "Tests the submit_type Prolog rule in the project, or the one given.",
+        "description": "Tests the submit_type Prolog rule in the project, or the one given.\n\nRequest body may be either the Prolog code as `text/plain` or a RuleInput object. The query parameter `filters` may be set to `SKIP` to bypass parent project filters while testing a project-specific rule.",
         "tags": [
           "changes"
         ],
@@ -9910,7 +9910,7 @@
       "get": {
         "operationId": "getChangesChangeIdRobotcomments",
         "summary": "List Change Robot Comments",
-        "description": "Lists the robot comments of all revisions of the change.",
+        "description": "Lists the robot comments of all revisions of the change.\n\nReturns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path.\n\n[NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the `fix_suggestions` field on CommentInfo instead.",
         "tags": [
           "changes"
         ],
@@ -9964,7 +9964,7 @@
       "post": {
         "operationId": "postChangesChangeIdSubmit",
         "summary": "Submit change",
-        "description": "Submits a change to the destination branch of its project.",
+        "description": "Submits a change.\n\nIf the submission results in a new patch set (due to a rebase or cherry-pick merge method), the committer email will remain the same as the one used in the previous commit, provided that one of the secondary emails associated with the user performing the operation was used as the committer email in the previous commit. Otherwise, the user's preferred email will be used.\n\nThe request body only needs to include a SubmitInput entity if submitting on behalf of another user.\n\nSubmitting a change also removes all users from the attention set.",
         "tags": [
           "changes"
         ],
@@ -10029,7 +10029,7 @@
       "get": {
         "operationId": "getChangesChangeIdSubmittedTogether",
         "summary": "Changes Submitted Together",
-        "description": "Computes list of all changes which are submitted when Submit is called for this change, including the current change itself.",
+        "description": "Computes list of all changes which are submitted when Submit is called for this change, including the current change itself.\n\nIf the `o=NON_VISIBLE_CHANGES` query parameter is not passed, then instead of a SubmittedTogetherInfo entity, the response is a list of changes, or a 403 response with a message if the set of changes to be submitted with this change includes changes the caller cannot read.",
         "tags": [
           "changes"
         ],
@@ -10071,7 +10071,7 @@
       "get": {
         "operationId": "getChangesChangeIdSuggestReviewers",
         "summary": "Suggest Reviewers",
-        "description": "Suggest the reviewers for a given query q and result limit n. If result limit is not passed, then the default 10 is used.",
+        "description": "Suggest the reviewers for a given query `q` and result limit `n`. If result limit is not passed, then the default 10 is used.\n\nThis REST endpoint only suggests accounts that\n\nTo suggest CCs `reviewer-state=CC` can be specified as additional URL parameter. This includes existing reviewers in the result, but excludes existing CCs.\n\n--",
         "tags": [
           "changes"
         ],
@@ -10160,7 +10160,7 @@
       "get": {
         "operationId": "getChangesChangeIdTopic",
         "summary": "Get Topic",
-        "description": "Retrieves the topic of a change.",
+        "description": "Retrieves the topic of a change.\n\nIf the change does not have a topic an empty string is returned.",
         "tags": [
           "changes"
         ],
@@ -10190,7 +10190,7 @@
       "put": {
         "operationId": "putChangesChangeIdTopic",
         "summary": "Set topic",
-        "description": "Sets the topic of a change from a TopicInput entity.",
+        "description": "Sets the topic of a change.\n\nThe new topic must be provided in the request body inside a TopicInput entity. Any leading or trailing whitespace in the topic name will be removed.\n\nIf the topic was deleted the response is \"`204 No Content`\".",
         "tags": [
           "changes"
         ],
@@ -10321,7 +10321,7 @@
       "post": {
         "operationId": "postChangesChangeIdWip",
         "summary": "Set Work-In-Progress",
-        "description": "Marks the change as not ready for review yet. Changes may only be marked not ready by the owner, project owners or site administrators.",
+        "description": "Marks the change as not ready for review yet. Changes may only be marked not ready by the owner, project owners or site administrators.\n\nThe request body does not need to include a WorkInProgressInput entity if no review comment is added. Actions that create a new patch set in a WIP change default to notifying *OWNER* instead of *ALL*.\n\nMarking a change work in progress also removes all users from the attention set.",
         "tags": [
           "changes"
         ],
@@ -10370,7 +10370,7 @@
       "get": {
         "operationId": "getConfigServerCaches",
         "summary": "List Caches",
-        "description": "Lists the caches of the server. Caches defined by plugins are included.",
+        "description": "Lists the caches of the server. Caches defined by plugins are included.\n\n+ E.g. this could be used to flush all caches: +",
         "tags": [
           "config"
         ],
@@ -10547,7 +10547,7 @@
       "get": {
         "operationId": "getConfigServerCapabilities",
         "summary": "List Capabilities",
-        "description": "Lists the capabilities that are available in the system. There are two kinds of capabilities: core and plugin-owned capabilities.",
+        "description": "Lists the capabilities that are available in the system. There are two kinds of capabilities: core and plugin-owned capabilities.\n\nAs result a map of CapabilityInfo entities is returned.\n\nThe entries in the map are sorted by capability ID.",
         "tags": [
           "config"
         ],
@@ -10638,7 +10638,7 @@
       "post": {
         "operationId": "postConfigServerCheckConsistency",
         "summary": "Check Consistency",
-        "description": "Runs consistency checks and returns detected problems.",
+        "description": "Runs consistency checks and returns detected problems.\n\nInput for the consistency checks that should be run must be provided in the request body inside a ConsistencyCheckInput entity.",
         "tags": [
           "config"
         ],
@@ -10678,7 +10678,7 @@
       "post": {
         "operationId": "postConfigServerCleanupDraftComments",
         "summary": "Cleanup of already published draft comments",
-        "description": "This endpoint allows Gerrit administrators to cleanup already published draft comments that were not deleted.",
+        "description": "This endpoint allows Gerrit administrators to cleanup already published draft comments that were not deleted.\n\nThis cleanup task will run asynchronously.",
         "tags": [
           "config"
         ],
@@ -10729,7 +10729,7 @@
       "put": {
         "operationId": "putConfigServerEmailConfirm",
         "summary": "Confirm Email",
-        "description": "Confirms that the user owns an email address.",
+        "description": "Confirms that the user owns an email address.\n\nThe email token must be provided in the request body inside an EmailConfirmationInput entity.\n\nThe response is \"`204 No Content`\".\n\nIf the token is invalid or if it's the token of another user the request fails and the response is \"`422 Unprocessable Entity`\".",
         "tags": [
           "config"
         ],
@@ -10761,7 +10761,7 @@
       "get": {
         "operationId": "getConfigServerExperiments",
         "summary": "List Experiments",
-        "description": "Lists the experiments that are available in the system.",
+        "description": "Lists the experiments that are available in the system.\n\nRequires the caller to have the Administrate Server global capability.\n\nAs result a map of experiment names to Experiment entities is returned.\n\nThe entries in the map are sorted by experiment name.\n\n--\n\n--",
         "tags": [
           "config"
         ],
@@ -10803,7 +10803,7 @@
       "get": {
         "operationId": "getConfigServerExperimentsExperimentId",
         "summary": "Get Experiment",
-        "description": "Retrieves the details of the experiment with the given name.",
+        "description": "Retrieves the details of the experiment with the given name.\n\nRequires the caller to have the Administrate Server global capability.",
         "tags": [
           "config"
         ],
@@ -10838,7 +10838,7 @@
       "post": {
         "operationId": "postConfigServerIndexChanges",
         "summary": "Index a set of changes",
-        "description": "This endpoint allows Gerrit admins to index a set of changes with one request by providing a IndexChangesInput entity.",
+        "description": "This endpoint allows Gerrit admins to index a set of changes with one request by providing a IndexChangesInput entity.\n\nUsing this endpoint Gerrit admins can also index change(s) which are not visible to them.\n\n[NOTE] When `delete_missing` is set to `true`, only Change-IDs in the format project~changeNumber are accepted. Changes to be reindexed which are missing in NoteDb will be deleted in the index. If any of the Change-IDs are in an incorrect format, the server will return a 400 - Bad Request, and none of the operations will be executed.",
         "tags": [
           "config"
         ],
@@ -10881,7 +10881,7 @@
       "get": {
         "operationId": "getConfigServerIndexes",
         "summary": "List Indexes",
-        "description": "Lists the indexes used by Gerrit. It provides details about the index versions, which index version is used to search and which versions are written to.",
+        "description": "Lists the indexes used by Gerrit. It provides details about the index versions, which index version is used to search and which versions are written to.\n\nThis endpoint requires the Maintain Server capability.",
         "tags": [
           "config"
         ],
@@ -10975,7 +10975,7 @@
       "post": {
         "operationId": "postConfigServerIndexesIndexIdFlush",
         "summary": "Flush Index",
-        "description": "Flushes all pending index updates to persistent storage immediately. In contrast to index.name.commitWithin, which schedules index commits, this API forces the flush at call time.",
+        "description": "Flushes all pending index updates to persistent storage immediately. In contrast to index.name.commitWithin, which schedules index commits, this API forces the flush at call time.\n\nThis endpoint allows administrators to explicitly finalize buffered index updates. While Gerrit normally manages index commits automatically, this endpoint can be used for maintenance or integration workflows that require all pending updates to be durably written.\n\nReturned if the specified index name does not exist.\n\nReturned if the index backend does not support the `flushAndCommit` operation.\n\nReturned if an `IOException` occurs while flushing or committing index data.",
         "tags": [
           "config"
         ],
@@ -11200,7 +11200,7 @@
       "post": {
         "operationId": "postConfigServerIndexesIndexIdVersionsIndexVersionIdSnapshot",
         "summary": "Create Snapshot of one Index Version",
-        "description": "This creates a snapshot of one index version of the specified index. The snapshot id may be provided in the request body as a SnapshotIndexVersion.Input entity.",
+        "description": "This creates a snapshot of one index version of the specified index. The snapshot `id` may be provided in the request body as a SnapshotIndexVersion.Input entity.",
         "tags": [
           "config"
         ],
@@ -11259,7 +11259,7 @@
       "get": {
         "operationId": "getConfigServerInfo",
         "summary": "Get server info",
-        "description": "Returns the public configuration of the Gerrit server as a ServerInfo entity.",
+        "description": "Returns the information about the Gerrit server configuration.",
         "tags": [
           "config"
         ],
@@ -11281,7 +11281,7 @@
       "get": {
         "operationId": "getConfigServerLabels",
         "summary": "List Global Labels",
-        "description": "Lists the globally defined labels (labels that are added programmatically via the LabelType extension point).",
+        "description": "Lists the globally defined labels (labels that are added programmatically via the LabelType extension point).\n\nAs result a list of labels as LabelDefinitionInfo entities is returned.\n\nThe entries in the list are sorted by label name.",
         "tags": [
           "config"
         ],
@@ -11306,7 +11306,7 @@
       "get": {
         "operationId": "getConfigServerMetrics",
         "summary": "List Metrics",
-        "description": "Lists the metrics of the server, returning a map of metric name to a MetricInfo entity.",
+        "description": "Lists the metrics of the server, returning a map of metric name to a MetricInfo entity.\n\nThe `prefix` request parameter limits the result to metrics whose name starts with the given prefix. The `data-only` request parameter returns only the metric values, omitting the field metadata.",
         "tags": [
           "config"
         ],
@@ -11353,7 +11353,7 @@
       "get": {
         "operationId": "getConfigServerMetricsMetricId",
         "summary": "Get Metric",
-        "description": "Retrieves a single metric of the server. The metric name is used as the \\{metric-id\\} and must be URL-encoded because it may contain slashes.",
+        "description": "Retrieves a single metric of the server. The metric name is used as the `\\{metric-id\\}` and must be URL-encoded because it may contain slashes.\n\nAs response a MetricInfo entity is returned.",
         "tags": [
           "config"
         ],
@@ -11392,7 +11392,7 @@
       "post": {
         "operationId": "postConfigServerPasswordsToTokens",
         "summary": "Migration of HTTP passwords to authentication tokens",
-        "description": "This endpoint allows Gerrit administrators to migrate remaining HTTP passwords to authentication tokens. For the user the migration is invisible, i.e. the same credential is still valid.",
+        "description": "This endpoint allows Gerrit administrators to migrate remaining HTTP passwords to authentication tokens. For the user the migration is invisible, i.e. the same credential is still valid.\n\nAn optional lifetime for the credential can be set in the MigratePasswordsToTokens.Input.\n\nThis migration task will run asynchronously.",
         "tags": [
           "config"
         ],
@@ -11484,7 +11484,7 @@
       "put": {
         "operationId": "putConfigServerPreferences",
         "summary": "Set Default User Preferences",
-        "description": "Sets the default user preferences for the server.",
+        "description": "Sets the default user preferences for the server.\n\nThe new user preferences must be provided in the request body as a PreferencesInput entity.\n\nTo be allowed to set default preferences, a user must be a member of a group that is granted the Administrate Server capability.",
         "tags": [
           "config"
         ],
@@ -11589,7 +11589,7 @@
       "put": {
         "operationId": "putConfigServerPreferencesDiff",
         "summary": "Set Default Diff Preferences",
-        "description": "Sets the default diff preferences for the server.",
+        "description": "Sets the default diff preferences for the server.\n\nThe new diff preferences must be provided in the request body as a DiffPreferencesInput entity.\n\nTo be allowed to set default diff preferences, a user must be a member of a group that is granted the Administrate Server capability.",
         "tags": [
           "config"
         ],
@@ -11680,7 +11680,7 @@
       "put": {
         "operationId": "putConfigServerPreferencesEdit",
         "summary": "Set Default Edit Preferences",
-        "description": "Sets the default edit preferences for the server.",
+        "description": "Sets the default edit preferences for the server.\n\nThe new edit preferences must be provided in the request body as a EditPreferencesInput entity.\n\nTo be allowed to set default edit preferences, a user must be a member of a group that is granted the Administrate Server capability.",
         "tags": [
           "config"
         ],
@@ -11735,7 +11735,7 @@
       "post": {
         "operationId": "postConfigServerReduceTokenLifetime",
         "summary": "Apply maximum lifetime to authentication tokens",
-        "description": "This endpoint allows Gerrit administrators to apply a shorter maximum lifetime to existing authentication tokens. This is required, when a shorter maximum lifetime is enforced. Changing the configuration will not apply that maximum to existing tokens.",
+        "description": "This endpoint allows Gerrit administrators to apply a shorter maximum lifetime to existing authentication tokens. This is required, when a shorter maximum lifetime is enforced. Changing the configuration will not apply that maximum to existing tokens. These have to be adapted using this REST API endpoint.\n\nThe new maximum lifetime must be provided in the request body as a ReduceMaxTokenLifetime.Input entity.\n\nThis migration task will run asynchronously.",
         "tags": [
           "config"
         ],
@@ -11773,7 +11773,7 @@
       "post": {
         "operationId": "postConfigServerReload",
         "summary": "Reload Config",
-        "description": "Reloads the gerrit.config configuration.",
+        "description": "Reloads the gerrit.config configuration.\n\nNot all configuration value can be picked up by this command. Which config sections and values that are supported is documented here: Configuration\n\n_The output shows only modified config values that are picked up by Gerrit and applied._\n\nIf a config entry is added or removed from gerrit.config, but still brings no effect due to a matching default value, no output for this entry is shown.",
         "tags": [
           "config"
         ],
@@ -11811,7 +11811,7 @@
       "post": {
         "operationId": "postConfigServerSnapshotIndexes",
         "summary": "Create Snapshot of All Indexes",
-        "description": "This creates a snapshot of all write index versions. The snapshot id may be provided in the request body as a SnapshotIndexes.Input entity.",
+        "description": "This creates a snapshot of all write index versions. The snapshot `id` may be provided in the request body as a SnapshotIndexes.Input entity.",
         "tags": [
           "config"
         ],
@@ -11852,7 +11852,7 @@
       "get": {
         "operationId": "getConfigServerSubmitRequirements",
         "summary": "List Global Submit Requirements",
-        "description": "Lists the globally defined submit requirements (submit requirements that are added programmatically via the SubmitRequirement extension point).",
+        "description": "Lists the globally defined submit requirements (submit requirements that are added programmatically via the SubmitRequirement extension point).\n\nAs result a list of submit-requirements as SubmitRequirementInfo entities is returned.\n\nThe entries in the list are sorted by submit requirement name.",
         "tags": [
           "config"
         ],
@@ -11885,7 +11885,7 @@
       "get": {
         "operationId": "getConfigServerSummary",
         "summary": "Get Summary",
-        "description": "Retrieves a summary of the current server state.",
+        "description": "Retrieves a summary of the current server state.\n\nThe caller must be a member of a group that is granted the Administrate Server capability.",
         "tags": [
           "config"
         ],
@@ -11916,7 +11916,7 @@
       "get": {
         "operationId": "getConfigServerTasks",
         "summary": "List Tasks",
-        "description": "Lists the tasks from the background work queues that the Gerrit daemon is currently performing, or will perform in the near future.",
+        "description": "Lists the tasks from the background work queues that the Gerrit daemon is currently performing, or will perform in the near future.\n\nGerrit contains an internal scheduler, similar to cron, that it uses to queue and dispatch both short and long term tasks.\n\nTasks that are completed or canceled exit the queue very quickly once they enter this state, but it can be possible to observe tasks in these states.\n\nEnd-users may see a task only if they can also see the project the task is associated with. Tasks operating on other projects, or that do not have a specific project, are hidden.",
         "tags": [
           "config"
         ],
@@ -11972,7 +11972,7 @@
       "get": {
         "operationId": "getConfigServerTasksTaskId",
         "summary": "Get Task",
-        "description": "Retrieves a task from the background work queue that the Gerrit daemon is currently performing, or will perform in the near future.",
+        "description": "Retrieves a task from the background work queue that the Gerrit daemon is currently performing, or will perform in the near future.\n\nEnd-users may see a task only if they can also see the project the task is associated with. Tasks operating on other projects, or that do not have a specific project, are hidden.",
         "tags": [
           "config"
         ],
@@ -12111,7 +12111,7 @@
       "get": {
         "operationId": "getGroups",
         "summary": "List groups",
-        "description": "Lists the internal groups visible to the caller.",
+        "description": "Lists the groups accessible by the caller. This is the same as using the ls-groups command over SSH, and accepts the same options as query parameters.\n\nAs result a map is returned that maps the group names to GroupInfo entries. The entries in the map are sorted by group name.\n\nget::/groups/\n\nIf the number of groups matching the query exceeds either the internal limit or a supplied `limit` query parameter, the last group object has a `_more_groups: true` JSON field set.",
         "tags": [
           "groups"
         ],
@@ -12333,7 +12333,7 @@
       "get": {
         "operationId": "getGroupsGroupId",
         "summary": "Get group",
-        "description": "Retrieves a single group as a GroupInfo entity.",
+        "description": "Retrieves a group.",
         "tags": [
           "groups"
         ],
@@ -12374,7 +12374,7 @@
       "put": {
         "operationId": "putGroupsGroupId",
         "summary": "Create Group",
-        "description": "Creates a new Gerrit internal group.",
+        "description": "Creates a new Gerrit internal group.\n\nIn the request body additional data for the group can be provided as GroupInput.\n\nIf the group creation fails because the name is already in use, or the UUID was specified and the UUID is already in use, the response is \"`409 Conflict`\".",
         "tags": [
           "groups"
         ],
@@ -12463,7 +12463,7 @@
       "delete": {
         "operationId": "deleteGroupsGroupId",
         "summary": "Delete Group",
-        "description": "Delete group. The group to delete must be internal group.",
+        "description": "Delete group. The group to delete must be internal group.\n\nThis endpoint is only allowed for Gerrit's internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
         "tags": [
           "groups"
         ],
@@ -12495,7 +12495,7 @@
       "get": {
         "operationId": "getGroupsGroupIdDescription",
         "summary": "Get Group Description",
-        "description": "Retrieves the description of a group.",
+        "description": "Retrieves the description of a group.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.\n\nIf the group does not have a description an empty string is returned.",
         "tags": [
           "groups"
         ],
@@ -12525,7 +12525,7 @@
       "put": {
         "operationId": "putGroupsGroupIdDescription",
         "summary": "Set Group Description",
-        "description": "Sets the description of a Gerrit internal group.",
+        "description": "Sets the description of a Gerrit internal group.\n\nThe new group description must be provided in the request body.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.\n\nIf the description was deleted the response is \"`204 No Content`\".",
         "tags": [
           "groups"
         ],
@@ -12656,7 +12656,7 @@
       "get": {
         "operationId": "getGroupsGroupIdGroups",
         "summary": "List Subgroups",
-        "description": "Lists the direct subgroups of a group.",
+        "description": "Lists the direct subgroups of a group.\n\nAs result a list of GroupInfo entries is returned. The entries in the list are sorted by group name and UUID.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
         "tags": [
           "groups"
         ],
@@ -12701,7 +12701,7 @@
       "post": {
         "operationId": "postGroupsGroupIdGroups",
         "summary": "Add Subgroups",
-        "description": "Adds one or more groups as subgroups to a Gerrit internal group.",
+        "description": "'POST /groups/\\{group-id\\}/groups.add'\n\nAdds one or several groups as subgroups to a Gerrit internal group.\n\nThe subgroups to be added must be provided in the request body as a GroupsInput entity.",
         "tags": [
           "groups"
         ],
@@ -12755,7 +12755,7 @@
       "post": {
         "operationId": "postGroupsGroupIdGroupsAdd",
         "summary": "Add Subgroups",
-        "description": "Adds one or several groups as subgroups to a Gerrit internal group.",
+        "description": "Adds one or several groups as subgroups to a Gerrit internal group.\n\nThe subgroups to be added must be provided in the request body as a GroupsInput entity.",
         "tags": [
           "groups"
         ],
@@ -12837,7 +12837,7 @@
       "post": {
         "operationId": "postGroupsGroupIdGroupsDelete",
         "summary": "Remove Subgroups",
-        "description": "Removes one or several subgroups from a Gerrit internal group.",
+        "description": "Removes one or several subgroups from a Gerrit internal group.\n\nThe subgroups to be removed must be provided in the request body as a GroupsInput entity.",
         "tags": [
           "groups"
         ],
@@ -12935,7 +12935,7 @@
       "put": {
         "operationId": "putGroupsGroupIdGroupsSubgroupId",
         "summary": "Add Subgroup",
-        "description": "Adds an internal or external group as subgroup to a Gerrit internal group. External groups must be specified using the UUID.",
+        "description": "Adds an internal or external group as subgroup to a Gerrit internal group. External groups must be specified using the UUID.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.\n\nThe request also succeeds if the group is already a subgroup of this group.",
         "tags": [
           "groups"
         ],
@@ -13031,7 +13031,7 @@
       "delete": {
         "operationId": "deleteGroupsGroupIdGroupsSubgroupId",
         "summary": "Remove Subgroup",
-        "description": "Removes a subgroup from a Gerrit internal group.",
+        "description": "Removes a subgroup from a Gerrit internal group.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
         "tags": [
           "groups"
         ],
@@ -13109,7 +13109,7 @@
       "get": {
         "operationId": "getGroupsGroupIdLogAudit",
         "summary": "Get Audit Log",
-        "description": "Gets the audit log of a Gerrit internal group.",
+        "description": "Gets the audit log of a Gerrit internal group.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
         "tags": [
           "groups"
         ],
@@ -13202,7 +13202,7 @@
       "get": {
         "operationId": "getGroupsGroupIdMembers",
         "summary": "List Group Members",
-        "description": "Lists the direct members of a Gerrit internal group.",
+        "description": "Lists the direct members of a Gerrit internal group.\n\nAs result a list of detailed AccountInfo entries is returned. The entries in the list are sorted by full name, preferred email and id.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
         "tags": [
           "groups"
         ],
@@ -13256,7 +13256,7 @@
       "post": {
         "operationId": "postGroupsGroupIdMembers",
         "summary": "Add Group Members",
-        "description": "Adds one or more users as members to a Gerrit internal group.",
+        "description": "'POST /groups/\\{group-id\\}/members.add'\n\nAdds one or several users to a Gerrit internal group.\n\nThe users to be added to the group must be provided in the request body as a MembersInput entity.",
         "tags": [
           "groups"
         ],
@@ -13310,7 +13310,7 @@
       "post": {
         "operationId": "postGroupsGroupIdMembersAdd",
         "summary": "Add Group Members",
-        "description": "Adds one or several users to a Gerrit internal group.",
+        "description": "Adds one or several users to a Gerrit internal group.\n\nThe users to be added to the group must be provided in the request body as a MembersInput entity.",
         "tags": [
           "groups"
         ],
@@ -13384,7 +13384,7 @@
       "post": {
         "operationId": "postGroupsGroupIdMembersDelete",
         "summary": "Remove Group Members",
-        "description": "Removes one or several users from a Gerrit internal group.",
+        "description": "Removes one or several users from a Gerrit internal group.\n\nThe users to be removed from the group must be provided in the request body as a MembersInput entity.",
         "tags": [
           "groups"
         ],
@@ -13478,7 +13478,7 @@
       "put": {
         "operationId": "putGroupsGroupIdMembersMemberId",
         "summary": "Add Group Member",
-        "description": "Adds a user as member to a Gerrit internal group.",
+        "description": "Adds a user as member to a Gerrit internal group.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.\n\nThe request also succeeds if the user is already a member of this group, but then the HTTP response code is `200 OK`.",
         "tags": [
           "groups"
         ],
@@ -13570,7 +13570,7 @@
       "delete": {
         "operationId": "deleteGroupsGroupIdMembersMemberId",
         "summary": "Remove Group Member",
-        "description": "Removes a user from a Gerrit internal group.",
+        "description": "Removes a user from a Gerrit internal group.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
         "tags": [
           "groups"
         ],
@@ -13653,7 +13653,7 @@
       "put": {
         "operationId": "putGroupsGroupIdName",
         "summary": "Rename Group",
-        "description": "Renames a Gerrit internal group.",
+        "description": "Renames a Gerrit internal group.\n\nThe new group name must be provided in the request body.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.\n\nIf renaming the group fails because the new name is already in use the response is \"`409 Conflict`\".",
         "tags": [
           "groups"
         ],
@@ -13735,7 +13735,7 @@
       "put": {
         "operationId": "putGroupsGroupIdOptions",
         "summary": "Set Group Options",
-        "description": "Sets the options of a Gerrit internal group.",
+        "description": "Sets the options of a Gerrit internal group.\n\nThe new group options must be provided in the request body as a GroupOptionsInput entity.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
         "tags": [
           "groups"
         ],
@@ -13782,7 +13782,7 @@
       "get": {
         "operationId": "getGroupsGroupIdOwner",
         "summary": "Get Group Owner",
-        "description": "Retrieves the owner group of a Gerrit internal group.",
+        "description": "Retrieves the owner group of a Gerrit internal group.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
         "tags": [
           "groups"
         ],
@@ -13823,7 +13823,7 @@
       "put": {
         "operationId": "putGroupsGroupIdOwner",
         "summary": "Set Group Owner",
-        "description": "Sets the owner group of a Gerrit internal group.",
+        "description": "Sets the owner group of a Gerrit internal group.\n\nThe new owner group must be provided in the request body as a OwnerInput entity.\n\nThe new owner can be specified by name, by group UUID or by the legacy numeric group ID.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
         "tags": [
           "groups"
         ],
@@ -13883,7 +13883,7 @@
       "get": {
         "operationId": "getPlugins",
         "summary": "List Plugins",
-        "description": "Lists the plugins installed on the Gerrit server. Only the enabled plugins are returned unless the all option is specified.",
+        "description": "Lists the plugins installed on the Gerrit server. Only the enabled plugins are returned unless the `all` option is specified.\n\nTo be allowed to see the installed plugins, a user must be a member of a group that is granted the 'View Plugins' capability or the 'Administrate Server' capability.\n\nAs result a map is returned that maps the plugin IDs to PluginInfo entries. The entries in the map are sorted by plugin ID.",
         "tags": [
           "plugins"
         ],
@@ -13976,7 +13976,7 @@
       "put": {
         "operationId": "putPluginsPluginId",
         "summary": "Install Plugin",
-        "description": "Installs a new plugin on the Gerrit server. If a plugin with the specified name already exists it is overwritten. Note: if the plugin provides its own name in the MANIFEST file, then the plugin name from the MANIFEST file has precedence over the \\{plugin-id\\} above.",
+        "description": "Installs a new plugin on the Gerrit server. If a plugin with the specified name already exists it is overwritten. Note: if the plugin provides its own name in the MANIFEST file, then the plugin name from the MANIFEST file has precedence over the \\{plugin-id\\} above.\n\nThe plugin jar can either be sent as binary data in the request body or a URL to the plugin jar must be provided in the request body inside a PluginInput entity.\n\nIf an existing plugin was overwritten the response is \"`200 OK`\".",
         "tags": [
           "plugins"
         ],
@@ -14091,7 +14091,7 @@
       "post": {
         "operationId": "postPluginsPluginIdGerritDisable",
         "summary": "Disable Plugin",
-        "description": "Disables a plugin on the Gerrit server.",
+        "description": "'DELETE /plugins/\\{plugin-id\\}'\n\nDisables a plugin on the Gerrit server.",
         "tags": [
           "plugins"
         ],
@@ -14232,7 +14232,7 @@
       "get": {
         "operationId": "getProjects",
         "summary": "List projects",
-        "description": "Lists the projects accessible by the caller, optionally filtered by prefix, regex, or substring.",
+        "description": "Lists the projects accessible by the caller. This is the same as using the ls-projects command over SSH, and accepts the same options as query parameters.\n\nAs result a map is returned that maps the project names to ProjectInfo entries. The entries in the map are sorted by project name.",
         "tags": [
           "projects"
         ],
@@ -14399,7 +14399,7 @@
       "get": {
         "operationId": "getProjectsProjectId",
         "summary": "Get project",
-        "description": "Retrieves a single project as a ProjectInfo entity.",
+        "description": "Retrieves a project.",
         "tags": [
           "projects"
         ],
@@ -14445,7 +14445,7 @@
       "put": {
         "operationId": "putProjectsProjectId",
         "summary": "Create project",
-        "description": "Creates a new project from a ProjectInput entity.",
+        "description": "Creates a new project.\n\nIn the request body additional data for the project can be provided as ProjectInput.\n\nThe response code is `201 Created`, unless `init_only` is set in the request input and an existing project is updated. In this case the response code is `200 OK`.",
         "tags": [
           "projects"
         ],
@@ -14549,7 +14549,7 @@
       "get": {
         "operationId": "getProjectsProjectIdHEAD",
         "summary": "Get HEAD",
-        "description": "Retrieves for a project the name of the branch to which HEAD points.",
+        "description": "Retrieves for a project the name of the branch to which `HEAD` points.",
         "tags": [
           "projects"
         ],
@@ -14579,7 +14579,7 @@
       "put": {
         "operationId": "putProjectsProjectIdHEAD",
         "summary": "Set HEAD",
-        "description": "Sets HEAD for a project.",
+        "description": "Sets `HEAD` for a project.\n\nThe new ref to which `HEAD` should point must be provided in the request body inside a HeadInput entity.",
         "tags": [
           "projects"
         ],
@@ -14628,7 +14628,7 @@
       "get": {
         "operationId": "getProjectsProjectIdAccess",
         "summary": "List Access Rights for Project",
-        "description": "Lists the access rights for a single project.",
+        "description": "Lists the access rights for a single project.\n\nAs result a ProjectAccessInfo entity is returned.",
         "tags": [
           "projects"
         ],
@@ -14708,7 +14708,7 @@
       "post": {
         "operationId": "postProjectsProjectIdAccess",
         "summary": "Add, Update and Delete Access Rights for Project",
-        "description": "Sets access rights for the project using the diff schema provided by ProjectAccessInput. Deductions are used to remove access sections, permissions or permission rules.",
+        "description": "Sets access rights for the project using the diff schema provided by ProjectAccessInput. Deductions are used to remove access sections, permissions or permission rules. The backend will remove the entity with the finest granularity in the request, meaning that if an access section without permissions is posted, the access section will be removed; if an access section with a permission but no permission rules is posted, the permission will be removed; if an access section with a permission and a permission rule is posted, the permission rule will be removed.\n\nAdditionally, access sections and permissions will be cleaned up after applying the deductions by removing items that have no child elements.\n\nAfter removals have been applied, additions will be applied.\n\nAs result a ProjectAccessInfo entity is returned.",
         "tags": [
           "projects"
         ],
@@ -14805,7 +14805,7 @@
       "put": {
         "operationId": "putProjectsProjectIdAccessReview",
         "summary": "Create Access Rights Change for review",
-        "description": "Sets access rights for the project using the diff schema provided by ProjectAccessInput",
+        "description": "Sets access rights for the project using the diff schema provided by ProjectAccessInput\n\nThis takes the same input as Update Access Rights, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.",
         "tags": [
           "projects"
         ],
@@ -14883,7 +14883,7 @@
       "put": {
         "operationId": "putProjectsProjectIdBan",
         "summary": "Ban Commit",
-        "description": "Marks commits as banned for the project. If a commit is banned Gerrit rejects every push that includes this commit with contains banned commit ....",
+        "description": "Marks commits as banned for the project. If a commit is banned Gerrit rejects every push that includes this commit with contains banned commit ....\n\n[NOTE] This REST endpoint only marks the commits as banned, but it does not remove the commits from the history of any central branch. This needs to be done manually.\n\nThe commits to be banned must be specified in the request body as a BanInput entity.\n\nThe caller must be project owner.",
         "tags": [
           "projects"
         ],
@@ -14937,7 +14937,7 @@
       "get": {
         "operationId": "getProjectsProjectIdBranches",
         "summary": "List branches",
-        "description": "Lists the branches of a project as BranchInfo entities.",
+        "description": "List the branches of a project.\n\nAs result a list of BranchInfo entries is returned.\n\nIf the `limit` parameter was set and the number of branches is larger than the `limit`, the response header `X-GERRIT-NEXT-PAGE-TOKEN` will be set. Clients can pass this token with subsequent requests (using the `next-page-token` request parameter) for pagination to skip over previous results.\n\nNext-page-token(t):: Skips over previous results. Cannot be set simultaneously with the `Skip` parameter, and also must be set to an exact token received by the server in a previous call, otherwise the request would fail with `400 Bad Request`.",
         "tags": [
           "projects"
         ],
@@ -15084,7 +15084,7 @@
       "put": {
         "operationId": "putProjectsProjectIdBranchesBranchId",
         "summary": "Create Branch",
-        "description": "Creates a new branch.",
+        "description": "Creates a new branch.\n\nIn the request body additional data for the branch can be provided as BranchInput. The \\{branch-id\\} in the URL should exactly match with the `ref` field of BranchInput, or otherwise the request would fail with `400 Bad Request`.",
         "tags": [
           "projects"
         ],
@@ -15211,7 +15211,7 @@
       "post": {
         "operationId": "postProjectsProjectIdBranchesBranchIdCommit",
         "summary": "Create Commit",
-        "description": "Creates a single commit that applies a set of file operations (create/update, delete, rename) directly to the branch, for CI and automation use cases (no clone or multi-step change workflow required).",
+        "description": "Creates a single commit that applies a set of file operations (create/update, delete, rename) directly to the branch, for CI and automation use cases (no clone or multi-step change workflow required).\n\nThis is a server-side branch update, not a `git push`. The caller needs the Push access right (a fast-forward `UPDATE`) on a writable, ordinary branch (not `HEAD`, a tag, or `refs/meta/*`). Writing to `HEAD` is rejected with \"`405 Method Not Allowed`\"; the caller must target the branch `HEAD` points to instead. Ref-update and commit validators run, including validators contributed by plugins, and validation failures are returned as an error. There is no receive-pack, so push-only policies are not applied: signed-push / push-certificate verification is skipped, and receive-pack object checks such as receive.maxObjectSizeLimit are not enforced. Matching open changes are not auto-closed.\n\nThe request body is a CreateCommitInput entity that lists the file operations and the commit message.\n\nThe file operations are applied atomically: the request either creates a single commit containing all listed operations and advances the branch to it, or fails without modifying the branch.\n\nIf `base_revision` is set in the input and the branch no longer points at that commit (for example because of a concurrent update), the request is rejected with \"`409 Conflict`\", so callers can retry without clobbering the other change. A request that would not change the tree is rejected with \"`400 Bad Request`\".\n\nThe new commit is authored and committed by the calling user, using the account's full name and preferred email address. If the account has no preferred email, a generic `username@host` identity is used instead. Author and committer timestamps are the server time at which the commit was created. Neither the identities nor the timestamps can be overridden through this endpoint.",
         "tags": [
           "projects"
         ],
@@ -15337,7 +15337,7 @@
       "get": {
         "operationId": "getProjectsProjectIdBranchesBranchIdFilesFileIdDiff",
         "summary": "Get Diff for File",
-        "description": "Gets the diff for a single file between two commits. The base query parameter is required (same as Diff Between Commits).",
+        "description": "Gets the diff for a single file between two commits. The `base` query parameter is required (same as <<diff-commits,Diff Between Commits>>).\n\nThe response format is identical to the Get Diff endpoint for changes.\n\n`IGNORE_TRAILING`, `IGNORE_LEADING_AND_TRAILING` (default), and `IGNORE_ALL`.",
         "tags": [
           "projects"
         ],
@@ -15406,7 +15406,7 @@
       "get": {
         "operationId": "getProjectsProjectIdBranchesBranchIdMergeable",
         "summary": "Get Mergeable Information",
-        "description": "Gets whether the source is mergeable with the target branch.",
+        "description": "Gets whether the source is mergeable with the target branch.\n\nThe `source` query parameter is required, which can be anything that could be resolved to a commit, and is visible to the caller. See examples of the `source` attribute in MergeInput.\n\nAlso takes an optional parameter `strategy`, which can be `recursive`, `resolve`, `simple-two-way-in-core`, `ours` or `theirs`, default will use project settings.",
         "tags": [
           "projects"
         ],
@@ -15468,7 +15468,7 @@
       "get": {
         "operationId": "getProjectsProjectIdBranchesBranchIdReflog",
         "summary": "Get Reflog",
-        "description": "Gets the reflog of a certain branch.",
+        "description": "Gets the reflog of a certain branch.\n\nThe caller must be project owner.\n\nThe get reflog endpoint also accepts a limit integer in the `n` parameter. This limits the results to show the last `n` reflog entries.\n\nQuery the last 25 reflog entries.\n\nThe reflog can also be filtered by timestamp by specifying the `from` and `to` parameters. The timestamp for `from` and `to` must be given as UTC in the following format: `yyyyMMdd_HHmm`.",
         "tags": [
           "projects"
         ],
@@ -15572,7 +15572,7 @@
       "get": {
         "operationId": "getProjectsProjectIdBranchesBranchIdSuggestReviewers",
         "summary": "Suggest Reviewers",
-        "description": "Suggest the reviewers for a given query q and result limit n. If result limit is not passed, then the default 10 is used.",
+        "description": "Suggest the reviewers for a given query `q` and result limit `n`. If result limit is not passed, then the default 10 is used.\n\nThis REST endpoint only suggests accounts that",
         "tags": [
           "projects"
         ],
@@ -15692,7 +15692,7 @@
       "post": {
         "operationId": "postProjectsProjectIdBranchesDelete",
         "summary": "Delete Branches",
-        "description": "Delete one or more branches.",
+        "description": "Delete one or more branches.\n\nThe branches to be deleted must be provided in the request body as a DeleteBranchesInput entity.\n\nIf some branches could not be deleted, the response is \"`409 Conflict`\" and the error message is contained in the response body.",
         "tags": [
           "projects"
         ],
@@ -15737,7 +15737,7 @@
       "post": {
         "operationId": "postProjectsProjectIdChangesDelete",
         "summary": "Delete Changes",
-        "description": "Delete one or more changes.",
+        "description": "Delete one or more changes.\n\nThe changes to be deleted must be provided in the request body as a DeleteChangesInput entity.\n\nIf some changes could not be deleted, the response will be \"`200 OK`\" with the details in the response body.",
         "tags": [
           "projects"
         ],
@@ -15797,7 +15797,7 @@
       "post": {
         "operationId": "postProjectsProjectIdCheck",
         "summary": "Check project consistency",
-        "description": "Performs consistency checks on the project.",
+        "description": "Performs consistency checks on the project.\n\nWhich consistency checks should be performed is controlled by the CheckProjectInput entity in the request body.",
         "tags": [
           "projects"
         ],
@@ -15881,7 +15881,7 @@
       "get": {
         "operationId": "getProjectsProjectIdCheckAccess",
         "summary": "Check Access",
-        "description": "This command runs access checks for other users. This requires the View Access global capability.",
+        "description": "This command runs access checks for other users. This requires the View Access global capability.\n\nThe result is a AccessCheckInfo entity detailing the access of the given user for the given project, project-ref, or project-permission-ref combination.",
         "tags": [
           "projects"
         ],
@@ -16007,7 +16007,7 @@
       "get": {
         "operationId": "getProjectsProjectIdChildrenChildProjectId",
         "summary": "Get Child Project",
-        "description": "Retrieves a child project. If a non-direct child project should be retrieved the parameter recursive must be set.",
+        "description": "Retrieves a child project. If a non-direct child project should be retrieved the parameter `recursive` must be set.",
         "tags": [
           "projects"
         ],
@@ -16060,7 +16060,7 @@
       "get": {
         "operationId": "getProjectsProjectIdCommitsCommitId",
         "summary": "Get Commit",
-        "description": "Retrieves a commit of a project.",
+        "description": "Retrieves a commit of a project.\n\nThe commit must be visible to the caller.",
         "tags": [
           "projects"
         ],
@@ -16123,7 +16123,7 @@
       "post": {
         "operationId": "postProjectsProjectIdCommitsCommitIdCherrypick",
         "summary": "Cherry Pick Commit",
-        "description": "Cherry-picks a commit of a project to a destination branch.",
+        "description": "Cherry-picks a commit of a project to a destination branch.\n\nIf one of the secondary emails associated with the user performing the operation was used as the committer email in the original commit, the same email will be used as the committer email in the new patch set; otherwise, the user's preferred email will be used.\n\nTo cherry pick a change revision, see CherryPick.\n\nThe destination branch must be provided in the request body inside a CherryPickInput entity. If the commit message is not set, the commit message of the source commit will be used.\n\nWhen cherry-picking a commit into a branch that already contains the Change-Id that we want to cherry-pick, the cherry-pick will create a new patch-set on the destination's branch's appropriate Change-Id. If the change is closed on the destination branch, the cherry-pick will fail.",
         "tags": [
           "projects"
         ],
@@ -16198,7 +16198,7 @@
       "get": {
         "operationId": "getProjectsProjectIdCommitsCommitIdDiff",
         "summary": "Diff Between Commits",
-        "description": "Lists the files that differ between two commits. This is useful for comparing commits across multiple changes (similar to a pull request diff).",
+        "description": "Lists the files that differ between two commits. This is useful for comparing commits across multiple changes (similar to a pull request diff).\n\nThe `base` query parameter is required and must be a 40-character SHA-1 commit ID. The commits must be in an ancestor/descendant relationship. All commits in the path between the base commit and the target commit must be visible to the caller. Private changes that the caller cannot access will result in a 404 error.\n\nThe `name-only` option is also required; requests without it are rejected with `400 Bad Request`.\n\nThe response format is identical to the List Files endpoint for changes.",
         "tags": [
           "projects"
         ],
@@ -16269,7 +16269,7 @@
       "get": {
         "operationId": "getProjectsProjectIdCommitsCommitIdFiles",
         "summary": "List Files",
-        "description": "Lists the files that were modified, added or deleted in a commit.",
+        "description": "Lists the files that were modified, added or deleted in a commit.\n\nThe integer-valued request parameter `parent` changes the response to return a list of the files which are different in this commit compared to the given parent commit. This is useful for supporting review of merge commits. The value is the 1-based index of the parent's position in the commit object. If the value 0 is used for `parent`, the default base commit will be used, which is the only parent for commits having one parent or the auto-merge commit otherwise.",
         "tags": [
           "projects"
         ],
@@ -16382,7 +16382,7 @@
       "get": {
         "operationId": "getProjectsProjectIdCommitsCommitIdFilesFileIdDiff",
         "summary": "Get Diff for File",
-        "description": "Gets the diff for a single file between two commits. The base query parameter is required (same as Diff Between Commits).",
+        "description": "Gets the diff for a single file between two commits. The `base` query parameter is required (same as <<diff-commits,Diff Between Commits>>).\n\nThe response format is identical to the Get Diff endpoint for changes.\n\n`IGNORE_TRAILING`, `IGNORE_LEADING_AND_TRAILING` (default), and `IGNORE_ALL`.",
         "tags": [
           "projects"
         ],
@@ -16481,7 +16481,7 @@
       "get": {
         "operationId": "getProjectsProjectIdCommitsCommitIdIn",
         "summary": "Get Included In",
-        "description": "Retrieves the branches and tags in which a change is included. As result an IncludedInInfo entity is returned.",
+        "description": "Retrieves the branches and tags in which a change is included. As result an IncludedInInfo entity is returned.\n\nBranches that are not visible to the calling user according to the project's read permissions are filtered out from the result.",
         "tags": [
           "projects"
         ],
@@ -16527,7 +16527,7 @@
       "get": {
         "operationId": "getProjectsProjectIdCommitsIn",
         "summary": "Get Commits Included In Refs",
-        "description": "Gets refs in which the specified commits were merged into. Returns a map of commits to sets of full ref names.",
+        "description": "Gets refs in which the specified commits were merged into. Returns a map of commits to sets of full ref names.\n\nOne or more `commit` query parameters are required and each specifies a commit-id (SHA-1 in 40 digit hex representation). Commits will not be contained in the map if they do not exist or are not reachable from visible, specified refs.\n\nOne or more `ref` query parameters are required and each specifies a full ref name. Refs which are not visible to the calling user according to the project's read permissions and refs which do not exist will be filtered out from the result.",
         "tags": [
           "projects"
         ],
@@ -16602,7 +16602,7 @@
       "get": {
         "operationId": "getProjectsProjectIdConfig",
         "summary": "Get Config",
-        "description": "Gets some configuration information about a project. Note that this config info is not simply the contents of project.config; it generally contains fields that may have been inherited from parent projects.",
+        "description": "Gets some configuration information about a project. Note that this config info is not simply the contents of `project.config`; it generally contains fields that may have been inherited from parent projects.",
         "tags": [
           "projects"
         ],
@@ -16690,7 +16690,7 @@
       "put": {
         "operationId": "putProjectsProjectIdConfig",
         "summary": "Set Config",
-        "description": "Sets the configuration of a project.",
+        "description": "Sets the configuration of a project.\n\nThe new configuration must be provided in the request body as a ConfigInput entity.",
         "tags": [
           "projects"
         ],
@@ -16800,7 +16800,7 @@
       "put": {
         "operationId": "putProjectsProjectIdConfigReview",
         "summary": "Create Config Change for review",
-        "description": "Sets the configuration of a project.",
+        "description": "Sets the configuration of a project.\n\nThis takes the same input as Set Config, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.",
         "tags": [
           "projects"
         ],
@@ -16876,7 +16876,7 @@
       "post": {
         "operationId": "postProjectsProjectIdConvertRefStorage",
         "summary": "Convert Ref Storage",
-        "description": "Converts the ref storage of a project's repository between FILES and REFTABLE.",
+        "description": "Converts the ref storage of a project's repository between `FILES` and `REFTABLE`.\n\nConversion is supported in both directions, but only for a local repository that is not already in the requested format. A request is rejected with `409 Conflict` when it cannot be satisfied: the repository is already in the requested format, is not a local repository, or a backup from a previous conversion is still present and must be removed before converting again. A missing or unrecognized `ref_storage` is rejected with `400 Bad Request`, and `404 Not Found` is returned if the repository cannot be opened.\n\nWhen `backup` is kept, the previous ref storage is retained on the server and is not removed automatically: converting from `FILES` renames the old files (`refs.old`, `packed-refs.old`, `logs.old`), while converting from `REFTABLE` leaves the old `reftable` directory in place. A leftover backup blocks a later conversion back until it is removed.\n\nCaller must be a member of a group that is granted the Administrate Server capability.\n\n[NOTE] The conversion does not lock the repository. Concurrent writes during the conversion can leave the ref storage in an inconsistent state, so ensure the repository is quiescent. The SSH `convert-ref-storage` command and git's own `git refs migrate` have the same limitation.\n\nThe conversion is described in the request body as a RefStorageInput entity. As a shorthand, the body may be just the target format as a bare string, e.g. `\"REFTABLE\"`.",
         "tags": [
           "projects"
         ],
@@ -17001,7 +17001,7 @@
       "get": {
         "operationId": "getProjectsProjectIdDashboards",
         "summary": "List Dashboards",
-        "description": "List custom dashboards for a project.",
+        "description": "List custom dashboards for a project.\n\nAs result a list of DashboardInfo entries is returned.\n\nget::/projects/All-Projects/dashboards/",
         "tags": [
           "projects"
         ],
@@ -17128,7 +17128,7 @@
       "put": {
         "operationId": "putProjectsProjectIdDashboardsDashboardId",
         "summary": "Create Dashboard",
-        "description": "Creates a project dashboard, if a project dashboard with the given dashboard ID doesn't exist yet.",
+        "description": "Creates a project dashboard, if a project dashboard with the given dashboard ID doesn't exist yet.\n\nCurrently only supported for the `default` dashboard.\n\nThe creation information for the dashboard must be provided in the request body as a DashboardInput entity.",
         "tags": [
           "projects"
         ],
@@ -17244,7 +17244,7 @@
       "delete": {
         "operationId": "deleteProjectsProjectIdDashboardsDashboardId",
         "summary": "Delete Dashboard",
-        "description": "Deletes a project dashboard.",
+        "description": "Deletes a project dashboard.\n\nCurrently only supported for the `default` dashboard.\n\nThe request body does not need to include a DashboardInput entity if no commit message is specified.\n\nPlease note that some proxies prohibit request bodies for DELETE requests.",
         "tags": [
           "projects"
         ],
@@ -17298,7 +17298,7 @@
       "get": {
         "operationId": "getProjectsProjectIdDescription",
         "summary": "Get Project Description",
-        "description": "Retrieves the description of a project.",
+        "description": "Retrieves the description of a project.\n\nIf the project does not have a description an empty string is returned.",
         "tags": [
           "projects"
         ],
@@ -17328,7 +17328,7 @@
       "put": {
         "operationId": "putProjectsProjectIdDescription",
         "summary": "Set Project Description",
-        "description": "Sets the description of a project.",
+        "description": "Sets the description of a project.\n\nThe new project description must be provided in the request body inside a ProjectDescriptionInput entity.\n\nIf the description was deleted the response is \"`204 No Content`\".",
         "tags": [
           "projects"
         ],
@@ -17418,7 +17418,7 @@
       "post": {
         "operationId": "postProjectsProjectIdGc",
         "summary": "Run GC",
-        "description": "Run the Git garbage collection for the repository of a project.",
+        "description": "Run the Git garbage collection for the repository of a project.\n\nOptions for the Git garbage collection can be specified in the request body as a GCInput entity.",
         "tags": [
           "projects"
         ],
@@ -17466,7 +17466,7 @@
       "post": {
         "operationId": "postProjectsProjectIdIndex",
         "summary": "Index project",
-        "description": "Adds or updates the current project (and children, if specified) in the secondary index. The indexing task is executed asynchronously in background and this command returns immediately if async is specified in the input.",
+        "description": "Adds or updates the current project (and children, if specified) in the secondary index. The indexing task is executed asynchronously in background and this command returns immediately if `async` is specified in the input.\n\nAs an input, a IndexProjectInput entity can be provided.",
         "tags": [
           "projects"
         ],
@@ -17542,7 +17542,7 @@
       "get": {
         "operationId": "getProjectsProjectIdLabels",
         "summary": "List Labels",
-        "description": "Lists the labels that are defined in this project.",
+        "description": "Lists the labels that are defined in this project.\n\nThe calling user must have read access to the `refs/meta/config` branch of the project.\n\nIf the specified ref does not exist, the request will fail with `409 Conflict`.",
         "tags": [
           "projects"
         ],
@@ -17607,7 +17607,7 @@
       "post": {
         "operationId": "postProjectsProjectIdLabels",
         "summary": "Batch Update Labels",
-        "description": "Creates/updates/deletes multiple label definitions in this project at once.",
+        "description": "Creates/updates/deletes multiple label definitions in this project at once.\n\nThe calling user must have write access to the `refs/meta/config` branch of the project.\n\nThe updates must be specified in the request body as BatchLabelInput entity.\n\n1. label deletions 2. label creations 3. label updates",
         "tags": [
           "projects"
         ],
@@ -17652,7 +17652,7 @@
       "get": {
         "operationId": "getProjectsProjectIdLabelsLabelId",
         "summary": "Get Label",
-        "description": "Retrieves the definition of a label that is defined in this project.",
+        "description": "Retrieves the definition of a label that is defined in this project.\n\nThe calling user must have read access to the `refs/meta/config` branch of the project.",
         "tags": [
           "projects"
         ],
@@ -17706,7 +17706,7 @@
       "put": {
         "operationId": "putProjectsProjectIdLabelsLabelId",
         "summary": "Create Label",
-        "description": "Creates a new label definition in this project.",
+        "description": "Creates a new label definition in this project.\n\nThe calling user must have write access to the `refs/meta/config` branch of the project.\n\nIf a label with this name is already defined in this project, this label definition is updated (see Set Label).",
         "tags": [
           "projects"
         ],
@@ -17811,7 +17811,7 @@
       "delete": {
         "operationId": "deleteProjectsProjectIdLabelsLabelId",
         "summary": "Delete Label",
-        "description": "Deletes the definition of a label that is defined in this project.",
+        "description": "Deletes the definition of a label that is defined in this project.\n\nThe calling user must have write access to the `refs/meta/config` branch of the project.\n\nThe request body does not need to include a DeleteLabelInput entity if no commit message is specified.",
         "tags": [
           "projects"
         ],
@@ -17853,7 +17853,7 @@
       "post": {
         "operationId": "postProjectsProjectIdLabelsReview",
         "summary": "Create Labels Change for review",
-        "description": "Creates/updates/deletes multiple label definitions in this project at once.",
+        "description": "Creates/updates/deletes multiple label definitions in this project at once.\n\nThis takes the same input as Batch Updates Labels, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.",
         "tags": [
           "projects"
         ],
@@ -17920,7 +17920,7 @@
       "post": {
         "operationId": "postProjectsProjectIdMigrateLabels",
         "summary": "Migrate label functions to submit requirements",
-        "description": "Migrates labels with functions to submit requirements. The migration result is committed into the refs/meta/config branch and thus immediately active. As a response it returns MigrateLabelsInfo entity describing the outcome of the migration.",
+        "description": "Migrates labels with functions to submit requirements. The migration result is committed into the `refs/meta/config` branch and thus immediately active. As a response it returns MigrateLabelsInfo entity describing the outcome of the migration.\n\nThe caller must be a project owner.",
         "tags": [
           "projects"
         ],
@@ -17987,7 +17987,7 @@
       "get": {
         "operationId": "getProjectsProjectIdParent",
         "summary": "Get Project Parent",
-        "description": "Retrieves the name of a project's parent project. For the All-Projects root project an empty string is returned.",
+        "description": "Retrieves the name of a project's parent project. For the `All-Projects` root project an empty string is returned.",
         "tags": [
           "projects"
         ],
@@ -18017,7 +18017,7 @@
       "put": {
         "operationId": "putProjectsProjectIdParent",
         "summary": "Set Project Parent",
-        "description": "Sets the parent project for a project.",
+        "description": "Sets the parent project for a project.\n\nThe new name of the parent project must be provided in the request body inside a ProjectParentInput entity.",
         "tags": [
           "projects"
         ],
@@ -18108,7 +18108,7 @@
       "get": {
         "operationId": "getProjectsProjectIdSubmitRequirements",
         "summary": "List Submit Requirements",
-        "description": "Retrieves a list of all submit requirements for this project. The inherited parameter can be supplied to also list submit requirements from parent projects.",
+        "description": "Retrieves a list of all submit requirements for this project. The `inherited` parameter can be supplied to also list submit requirements from parent projects.\n\nThe calling user must have read access to the `refs/meta/config` branch of the project. If the `inherited` option is used, the caller must have read access to the `refs/meta/config` branch of all parent projects as well.\n\nAs response a list of SubmitRequirementInfo entities is returned.",
         "tags": [
           "projects"
         ],
@@ -18157,7 +18157,7 @@
       "post": {
         "operationId": "postProjectsProjectIdSubmitRequirements",
         "summary": "Batch Update Submit Requirements",
-        "description": "Creates/updates/deletes multiple submit requirements definitions in this project at once.",
+        "description": "Creates/updates/deletes multiple submit requirements definitions in this project at once.\n\nThe calling user must have write access to the `refs/meta/config` branch of the project.\n\nThe updates must be specified in the request body as BatchSubmitRequirementInput entity.\n\n1. submit requirements deletions 2. submit requirements creations 3. submit requirements updates",
         "tags": [
           "projects"
         ],
@@ -18209,7 +18209,7 @@
       "get": {
         "operationId": "getProjectsProjectIdSubmitRequirementsSubmitRequirementId",
         "summary": "Get Submit Requirement",
-        "description": "Retrieves the definition of a submit requirement that is defined in this project.",
+        "description": "Retrieves the definition of a submit requirement that is defined in this project.\n\nThe calling user must have read access to the `refs/meta/config` branch of the project.",
         "tags": [
           "projects"
         ],
@@ -18254,7 +18254,7 @@
       "put": {
         "operationId": "putProjectsProjectIdSubmitRequirementsSubmitRequirementId",
         "summary": "Create Submit Requirement",
-        "description": "Creates a new submit requirement definition in this project.",
+        "description": "Creates a new submit requirement definition in this project.\n\nThe calling user must have write access to the `refs/meta/config` branch of the project.\n\nIf a submit requirement with this name is already defined in this project, this submit requirement definition is updated (see Update Submit Requirement).\n\nThe submit requirement data must be provided in the request body as SubmitRequirementInput.",
         "tags": [
           "projects"
         ],
@@ -18335,7 +18335,7 @@
       "delete": {
         "operationId": "deleteProjectsProjectIdSubmitRequirementsSubmitRequirementId",
         "summary": "Delete Submit Requirement",
-        "description": "Deletes the definition of a submit requirement that is defined in this project.",
+        "description": "Deletes the definition of a submit requirement that is defined in this project.\n\nThe calling user must have write access to the `refs/meta/config` branch of the project. The request would fail with `404 Not Found` if there is no submit requirement with this name for this project.\n\nNo request body is needed.",
         "tags": [
           "projects"
         ],
@@ -18368,7 +18368,7 @@
       "post": {
         "operationId": "postProjectsProjectIdSubmitRequirementsReview",
         "summary": "Create Submit Requirements Change for review",
-        "description": "Creates/updates/deletes multiple submit requirements definitions in this project at once.",
+        "description": "Creates/updates/deletes multiple submit requirements definitions in this project at once.\n\nThis takes the same input as Batch Update Submit Requirements, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.",
         "tags": [
           "projects"
         ],
@@ -18442,7 +18442,7 @@
       "get": {
         "operationId": "getProjectsProjectIdSubmitRequirementsTemplates",
         "summary": "Get Submit Requirement Templates",
-        "description": "Retrieves submit requirement templates configured in project.config and in its parent projects.",
+        "description": "Retrieves submit requirement templates configured in `project.config` and in its parent projects.\n\nThe calling user must be authenticated and must have read access to the `refs/meta/config` branch of the requested project and all its parent projects.\n\nAs response a list of SubmitRequirementInfo entities is returned. If no templates are configured, an empty list is returned.",
         "tags": [
           "projects"
         ],
@@ -18487,7 +18487,7 @@
       "get": {
         "operationId": "getProjectsProjectIdSubmitRequirementsTemplatesSubmitRequirementTemplateId",
         "summary": "Get Submit Requirement Template",
-        "description": "Retrieves a single effective submit requirement template for a project. The returned template may be defined in the project itself or inherited from one of its parent projects.",
+        "description": "Retrieves a single effective submit requirement template for a project. The returned template may be defined in the project itself or inherited from one of its parent projects.\n\nThe calling user must be authenticated and must have read access to the `refs/meta/config` branch of the requested project and all its parent projects.",
         "tags": [
           "projects"
         ],
@@ -18533,7 +18533,7 @@
       "get": {
         "operationId": "getProjectsProjectIdTags",
         "summary": "List Tags",
-        "description": "List the tags of a project.",
+        "description": "List the tags of a project.\n\nAs result a list of TagInfo entries is returned.\n\nOnly includes tags under the `refs/tags/` namespace.",
         "tags": [
           "projects"
         ],
@@ -18706,7 +18706,7 @@
       "put": {
         "operationId": "putProjectsProjectIdTagsTagId",
         "summary": "Create Tag",
-        "description": "Create a new tag on the project.",
+        "description": "Create a new tag on the project.\n\nIn the request body additional data for the tag can be provided as TagInput.\n\nIf a message is provided in the input, the tag is created as an annotated tag with the current user as tagger. Signed tags are not supported.",
         "tags": [
           "projects"
         ],
@@ -18829,7 +18829,7 @@
       "post": {
         "operationId": "postProjectsProjectIdTagsDelete",
         "summary": "Delete Tags",
-        "description": "Delete one or more tags.",
+        "description": "Delete one or more tags.\n\nThe tags to be deleted must be provided in the request body as a DeleteTagsInput entity.\n\nIf some tags could not be deleted, the response is \"`409 Conflict`\" and the error message is contained in the response body.",
         "tags": [
           "projects"
         ],
@@ -26062,6 +26062,6 @@
   "x-agent-profile": {
     "name": "full",
     "version": 1,
-    "source_sha256": "e1ff2c3493181583a3a6fdbd48b0454fdb420531caaefa1ce696abd769ae3f8c"
+    "source_sha256": "32aaf595e0dad3fe07e40de3502b435c885a5d9b2609abec0aa48b6628976cdb"
   }
 }

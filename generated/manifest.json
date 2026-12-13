@@ -2,7 +2,7 @@
   "api": "core",
   "fastmcp": "4.2.0",
   "source_version": "3.16.0-SNAPSHOT",
-  "source_sha256": "e1ff2c3493181583a3a6fdbd48b0454fdb420531caaefa1ce696abd769ae3f8c",
+  "source_sha256": "32aaf595e0dad3fe07e40de3502b435c885a5d9b2609abec0aa48b6628976cdb",
   "profiles": {
     "full": {
       "operations": 339,

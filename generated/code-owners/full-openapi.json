@@ -30,7 +30,7 @@
       "get": {
         "operationId": "getChangesChangeIdCodeOwnersStatus",
         "summary": "Get Code Owner Status",
-        "description": "Gets the code owner statuses for the files in a change.",
+        "description": "Gets the code owner statuses for the files in a change.\n\nThe code owner statuses are always listed for the files in the current revision of the change (latest patch set).\n\nIf the destination branch of a change no longer exists (e.g. because it was deleted), `409 Conflict` is returned. Since the code owners are retrieved from the destination branch, computing the code owner status is not possible, if the destination branch is missing.",
         "tags": [
           "changes"
         ],
@@ -82,7 +82,7 @@
       "post": {
         "operationId": "postChangesChangeIdRevisionsRevisionIdCodeOwnersCheckConfig",
         "summary": "Check Code Owner Config Files In Revision",
-        "description": "Checks/validates the code owner config files in a revision that have been modified.",
+        "description": "Checks/validates the code owner config files in a revision that have been modified.\n\nThe validation is performed from the perspective of the uploader, so that the validation is exactly the same as the validation that will be done on submit.\n\nInput options can be set in the request body as a CheckCodeOwnerConfigFilesInRevisionInput entity.\n\nAs a response a map is returned that maps an owner configuration file path to a list of ConsistencyProblemInfo entities.\n\nCode owner config files that were not modified in the revision are omitted from the response.",
         "tags": [
           "changes"
         ],
@@ -160,7 +160,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdCodeOwnersPathId",
         "summary": "Suggest Code Owners for path in change",
-        "description": "Suggests accounts that are code owners of a file in a change revision.",
+        "description": "Suggests accounts that are code owners of a file in a change revision.\n\nThe code owners are computed from the owner configuration at the tip of the change's destination branch.\n\nThis REST endpoint has the exact same request and response format as the REST endpoint to list code owners for a path in a branch, but filters out code owners that which should be omitted from the code owner suggestion.",
         "tags": [
           "changes"
         ],
@@ -263,7 +263,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdOwnedPaths",
         "summary": "Get Owned Files",
-        "description": "Lists the files of the revision that are owned by the specified user (see user request parameter below).",
+        "description": "Lists the files of the revision that are owned by the specified user (see `user` request parameter below).",
         "tags": [
           "changes"
         ],
@@ -372,7 +372,7 @@
       "get": {
         "operationId": "getProjectsProjectIdBranchesBranchIdCodeOwnersBranchConfig",
         "summary": "Get Code Owner Branch Config",
-        "description": "Gets the code owner branch configuration.",
+        "description": "Gets the code owner branch configuration.\n\nAs a response a CodeOwnerBranchConfigInfo entity is returned that describes the code owner branch configuration.",
         "tags": [
           "projects"
         ],
@@ -496,7 +496,7 @@
       "get": {
         "operationId": "getProjectsProjectIdBranchesBranchIdCodeOwnersConfigPathId",
         "summary": "[EXPERIMENTAL] Get Code Owner Config",
-        "description": "Gets a code owner config for a path in a branch.",
+        "description": "Gets a code owner config for a path in a branch.\n\nThe code owner config is returned as CodeOwnerConfigInfo entity\n\nThis REST endpoint is experimental which means that the response format is likely still going to be changed. It is only available if experimental REST endpoints are enabled in `gerrit.config`.\n\nIf the path does not exist or if no code owner config exists for the path '`204 No Content`' is returned.",
         "tags": [
           "projects"
         ],
@@ -537,7 +537,7 @@
       "get": {
         "operationId": "getProjectsProjectIdBranchesBranchIdCodeOwnersConfigFiles",
         "summary": "List Code Owner Config Files",
-        "description": "Lists the code owner config files in a branch.",
+        "description": "Lists the code owner config files in a branch.\n\nThis REST endpoint scans all code owner config files in the branch and it is expected that it can take a long time if the branch contains many files. This is why this REST endpoint must not be used in any critical paths where performance matters.",
         "tags": [
           "projects"
         ],
@@ -607,7 +607,7 @@
       "post": {
         "operationId": "postProjectsProjectIdBranchesBranchIdCodeOwnersRename",
         "summary": "Rename Email In Code Owner Config Files",
-        "description": "Renames an email in all code owner config files in the branch.",
+        "description": "Renames an email in all code owner config files in the branch.\n\nThe old and new email must be specified in the request body as RenameEmailInput.\n\nThe old and new email must both belong to the same Gerrit account.\n\nAll updates are done atomically within one commit. The calling user will be the author of this commit.\n\nRequires that the calling user is a project owner (Owner permission on \u2018refs/*\u2019) or has direct push permissions for the branch.",
         "tags": [
           "projects"
         ],
@@ -686,7 +686,7 @@
       "get": {
         "operationId": "getProjectsProjectIdBranchesBranchIdCodeOwnersPathId",
         "summary": "List Code Owners for path in branch",
-        "description": "Lists the accounts that are code owners of a file or folder in a branch.",
+        "description": "Lists the accounts that are code owners of a file or folder in a branch.\n\nThe code owners are computed from the owner configuration at the tip of the specified branch.\n\nCode owners that",
         "tags": [
           "projects"
         ],
@@ -796,7 +796,7 @@
       "post": {
         "operationId": "postProjectsProjectIdCodeOwnersCheckConfig",
         "summary": "Check Code Owner Config Files",
-        "description": "Checks/validates the code owner config files in a project.",
+        "description": "Checks/validates the code owner config files in a project.\n\nRequires that the caller is an owner of the project or has the Check Code Owner Config Files global capability.\n\nInput options can be set in the request body as a CheckCodeOwnerConfigFilesInput entity.\n\nNo validation is done for branches for which the code owner functionality is disabled, unless `validate_disabled_branches` is set to `true` in the input.\n\nAs a response a map is returned that maps a branch name to a map that maps an owner configuration file path to a list of ConsistencyProblemInfo entities.\n\nCode owner config files that have no issues are omitted from the response.",
         "tags": [
           "projects"
         ],
@@ -851,7 +851,7 @@
       "get": {
         "operationId": "getProjectsProjectIdCodeOwnersProjectConfig",
         "summary": "Get Code Owner Project Config",
-        "description": "Gets the code owner project configuration.",
+        "description": "Gets the code owner project configuration.\n\nAs a response a CodeOwnerProjectConfigInfo entity is returned that describes the code owner project configuration.\n\nThe response includes the configuration of all branches. If a caller is interested in a particular branch only, the Get Code Owner Branch Config REST endpoint should be used instead, as that REST endpoint is much faster if the project contains many branches.",
         "tags": [
           "projects"
         ],
@@ -907,7 +907,7 @@
       "put": {
         "operationId": "putProjectsProjectIdCodeOwnersProjectConfig",
         "summary": "Update Code Owner Project Config",
-        "description": "Updates the code owner project configuration.",
+        "description": "Updates the code owner project configuration.\n\nThe configuration parameters that should be updated must be specified in the request body in a CodeOwnerProjectConfigInput entity.",
         "tags": [
           "projects"
         ],
@@ -1795,6 +1795,6 @@
   "x-agent-profile": {
     "name": "full",
     "version": 1,
-    "source_sha256": "f1437b5849a90826b839a15ce268e17b898c9d6b159b49e138a0543ef3867da2"
+    "source_sha256": "8f38ca4ef2860e6583b32f0cfd467fab16cc2aa7de7354d79a59f69ddac724d7"
   }
 }

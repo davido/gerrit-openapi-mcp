@@ -30,7 +30,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdChecks",
         "summary": "List Checks",
-        "description": "Retrieves all checks for a given revision and change.",
+        "description": "Retrieves all checks for a given revision and change.\n\nAdditional fields can be obtained by adding `o` parameters.",
         "tags": [
           "changes"
         ],
@@ -111,7 +111,7 @@
       "get": {
         "operationId": "getChangesChangeIdRevisionsRevisionIdChecksCheckId",
         "summary": "Get Check",
-        "description": "Retrieves a check.",
+        "description": "Retrieves a check.\n\nReturns a check regardless of the state that the checker is in (also for `DISABLED` checkers).\n\nAdditional fields can be obtained by adding `o` parameters.",
         "tags": [
           "changes"
         ],
@@ -186,7 +186,7 @@
       "get": {
         "operationId": "getPluginsChecksCheckers",
         "summary": "List Checkers",
-        "description": "Retrieves all checkers.",
+        "description": "Retrieves all checkers.\n\nNote that only users with the Administrate Checkers global capability are permitted to list checkers.",
         "tags": [
           "checkers"
         ],
@@ -221,7 +221,7 @@
       "get": {
         "operationId": "getPluginsChecksCheckersCheckerId",
         "summary": "Get Checker",
-        "description": "Retrieves a checker.",
+        "description": "Retrieves a checker.\n\nNote that only users with the Administrate Checkers global capability are permitted to retrieve checkers.",
         "tags": [
           "checkers"
         ],
@@ -565,6 +565,6 @@
   "x-agent-profile": {
     "name": "review_draft",
     "version": 1,
-    "source_sha256": "9d332fa23c1df732ccbd6d195972e907444edce4f75f80cd9e7e4e1db221949e"
+    "source_sha256": "b4e0ce1ac0097557ae78826e4b7f192feae0dcd74766c874a1129ada364fb83c"
   }
 }

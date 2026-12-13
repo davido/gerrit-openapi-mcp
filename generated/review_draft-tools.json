@@ -31,7 +31,7 @@
   {
     "name": "getAccounts",
     "title": "Getaccounts",
-    "description": "Queries accounts visible to the caller. The query is given by the query parameter; use limit and start to page and o to request extra fields.",
+    "description": "Queries accounts visible to the caller. The query string must be provided by the `q` parameter. The `n` parameter can be used to limit the returned results.\n\n[NOTE] Searching for accounts by email address can have different case sensitivity behavior depending on site configuration. See email operator for details.\n\nAs result a list of AccountInfo entities is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -79,7 +79,7 @@
   {
     "name": "getAccountsAccountId",
     "title": "Getaccountsaccountid",
-    "description": "Returns the details of one account as an AccountInfo entity.",
+    "description": "Returns an account as an AccountInfo entity.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -107,7 +107,7 @@
   {
     "name": "getAccountsAccountIdActive",
     "title": "Getaccountsaccountidactive",
-    "description": "Checks if an account is active.",
+    "description": "Checks if an account is active.\n\nIf the account is inactive the response is \"`204 No Content`\".",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -131,7 +131,7 @@
   {
     "name": "getAccountsAccountIdAgreements",
     "title": "Getaccountsaccountidagreements",
-    "description": "Gets a list of the user's signed contributor agreements.",
+    "description": "Gets a list of the user's signed contributor agreements.\n\n[delete-draft-comments]",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -163,7 +163,7 @@
   {
     "name": "getAccountsAccountIdAvatar",
     "title": "Getaccountsaccountidavatar",
-    "description": "Retrieves the avatar image of the user.",
+    "description": "Retrieves the avatar image of the user.\n\nWith the `size` option (alias `s`) you can specify the preferred size in pixels (height and width).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -222,7 +222,7 @@
   {
     "name": "getAccountsAccountIdCapabilities",
     "title": "Getaccountsaccountidcapabilities",
-    "description": "Returns the global capabilities that are enabled for the specified user.",
+    "description": "Returns the global capabilities that are enabled for the specified user.\n\nIf the global capabilities for the calling user should be listed, `self` can be used as account-id. This can be used by UI tools to discover if administrative features are available to the caller, so they can hide (or show) relevant UI actions.\n\nget::/accounts/self/capabilities?q=createGroup",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -256,7 +256,7 @@
   {
     "name": "getAccountsAccountIdCapabilitiesCapabilityId",
     "title": "Getaccountsaccountidcapabilitiescapabilityid",
-    "description": "Checks if a user has a certain global capability.",
+    "description": "Checks if a user has a certain global capability.\n\nIf the user doesn't have the global capability the response is \"`404 Not Found`\".\n\nget::/accounts/self/capabilities/createGroup",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -320,7 +320,7 @@
   {
     "name": "getAccountsAccountIdEmails",
     "title": "Getaccountsaccountidemails",
-    "description": "Returns the email addresses that are configured for the specified user.",
+    "description": "Returns the email addresses that are configured for the specified user.\n\nModifyAccount capability is required to view emails of other users.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -384,7 +384,7 @@
   {
     "name": "getAccountsAccountIdExternalIds",
     "title": "Getaccountsaccountidexternalids",
-    "description": "Retrieves the external ids of a user account.",
+    "description": "Retrieves the external ids of a user account.\n\nOnly external ids belonging to the caller may be requested. Users that have Modify Account can request external ids that belong to other accounts.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -476,7 +476,7 @@
   {
     "name": "getAccountsAccountIdGroups",
     "title": "Getaccountsaccountidgroups",
-    "description": "Lists all groups that contain the specified user as a member.",
+    "description": "Lists all groups that contain the specified user as a member.\n\nget::/accounts/self/groups/",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -508,7 +508,7 @@
   {
     "name": "getAccountsAccountIdName",
     "title": "Getaccountsaccountidname",
-    "description": "Retrieves the full name of an account.",
+    "description": "Retrieves the full name of an account.\n\nIf the account does not have a name an empty string is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -688,7 +688,7 @@
   {
     "name": "getAccountsAccountIdStarredChanges",
     "title": "Getaccountsaccountidstarredchanges",
-    "description": "Gets the changes that were starred with the default star by the identified user account.",
+    "description": "Gets the changes that were starred with the default star by the identified user account. This URL endpoint is functionally identical to the changes query `GET /changes/?q=is:starred`. The result is a list of ChangeInfo entities.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -720,7 +720,7 @@
   {
     "name": "getAccountsAccountIdState",
     "title": "Getaccountsaccountidstate",
-    "description": "Retrieves the superset of all information related to an account. This information is useful to inspect issues with the account and its permissions. The account state is returned as an AccountStateInfo entity.",
+    "description": "Retrieves the superset of all information related to an account. This information is useful to inspect issues with the account and its permissions. The account state is returned as an AccountStateInfo entity.\n\nUsers can only get the own account state. Getting the account state of other users is not allowed. To invoke the REST endpoint users can use 'self' as account-id in the URL, which resolves to the calling user.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -748,7 +748,7 @@
   {
     "name": "getAccountsAccountIdStatus",
     "title": "Getaccountsaccountidstatus",
-    "description": "Retrieves the status of an account.",
+    "description": "Retrieves the status of an account.\n\nIf the account does not have a status an empty string is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -812,7 +812,7 @@
   {
     "name": "getAccountsAccountIdUsername",
     "title": "Getaccountsaccountidusername",
-    "description": "Retrieves the username of an account.",
+    "description": "Retrieves the username of an account.\n\nIf the account does not have a username the response is \"`404 Not Found`\".",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -876,7 +876,7 @@
   {
     "name": "getChanges",
     "title": "Getchanges",
-    "description": "Queries changes visible to the caller. The query is given by the repeatable query parameter; use limit/start to page and o to request extra fields.",
+    "description": "Queries changes visible to the caller. The query string must be provided by the `q` parameter. The `n` parameter can be used to limit the returned results. The `no-limit` parameter can be used remove the default limit on queries and return all results (does not apply to anonymous requests). This might not be supported by all index backends.\n\nAs result a list of ChangeInfo entries is returned. The change output is sorted by the last update time, most recently updated to oldest updated.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -933,7 +933,7 @@
   {
     "name": "getChangesChangeId",
     "title": "Getchangeschangeid",
-    "description": "Retrieves a single change as a ChangeInfo entity; request additional data with the o parameter.",
+    "description": "Retrieves a change.\n\nAdditional fields can be obtained by adding `o` parameters, each option requires more database lookups and slows down the query response time to the client so they are generally disabled by default. Fields are described in Query Changes.\n\nHistorical state of the change can be retrieved by specifying the `meta=SHA-1` parameter. This will use a historical NoteDb snapshot to populate ChangeInfo. If the SHA-1 is not reachable as a NoteDb state, status code 412 is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1005,7 +1005,7 @@
   {
     "name": "getChangesChangeIdCheck",
     "title": "Getchangeschangeidcheck",
-    "description": "Performs consistency checks on the change, and returns a ChangeInfo entity with the problems field set to a list of ProblemInfo entities.",
+    "description": "Performs consistency checks on the change, and returns a ChangeInfo entity with the `problems` field set to a list of ProblemInfo entities.\n\nDepending on the type of problem, some fields not marked optional may be missing from the result. At least `id`, `project`, `branch`, and `_number` will be present.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1033,7 +1033,7 @@
   {
     "name": "getChangesChangeIdComments",
     "title": "Getchangeschangeidcomments",
-    "description": "Lists the published comments of all revisions of a change, grouped by file path.",
+    "description": "Lists the published comments of all revisions of the change.\n\nReturns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path, and the comments for each path are sorted by patch set number. Each comment has the `patch_set` and `author` fields set.\n\nIf the `enable-context` request parameter is set to true, the comment entries will contain a list of ContextLine containing the lines of the source file where the comment was written.\n\nThe `context-padding` request parameter can be used to specify an extra number of context lines to be added before and after the comment range. This parameter only works if `enable-context` is set to true.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1095,7 +1095,7 @@
   {
     "name": "getChangesChangeIdDetail",
     "title": "Getchangeschangeiddetail",
-    "description": "Retrieves a change with labels, detailed labels, detailed accounts, reviewer updates, and messages.",
+    "description": "Retrieves a change with labels, detailed labels, detailed accounts, reviewer updates, and messages.\n\nAdditional fields can be obtained by adding `o` parameters, each option requires more database lookups and slows down the query response time to the client so they are generally disabled by default. Fields are described in Query Changes.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1128,7 +1128,7 @@
   {
     "name": "getChangesChangeIdDrafts",
     "title": "Getchangeschangeiddrafts",
-    "description": "Lists the draft comments of all revisions of the change that belong to the calling user.",
+    "description": "Lists the draft comments of all revisions of the change that belong to the calling user.\n\nReturns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path, and the comments for each path are sorted by patch set number. Each comment has the `patch_set` field set, and no `author`.\n\nThe `enable-context` and `context-padding` request parameters can be used to request comment context. See List Change Comments for more details.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1195,7 +1195,7 @@
   {
     "name": "getChangesChangeIdEditChangeEditId",
     "title": "Getchangeschangeideditchangeeditid",
-    "description": "Retrieves content of a file from a change edit.",
+    "description": "Retrieves content of a file from a change edit.\n\nAlternatively, if the only value of the Accept request header is `application/json` the content is returned as JSON string and `X-FYI-Content-Encoding` is set to `json`.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1258,7 +1258,7 @@
   {
     "name": "getChangesChangeIdEditMessage",
     "title": "Getchangeschangeideditmessage",
-    "description": "Retrieves commit message from change edit.",
+    "description": "Retrieves commit message from change edit.\n\nIf the `base` parameter is set to true, the returned message is from the revision that the edit is based on.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1293,7 +1293,7 @@
   {
     "name": "getChangesChangeIdFlows",
     "title": "Getchangeschangeidflows",
-    "description": "Lists the flows of a change that are visible to the caller.",
+    "description": "Lists the flows of a change that are visible to the caller.\n\nAs result a list of FlowInfo entries is returned.\n\nThe order of the returned flows is stable, but depends on the flow service implementation.\n\nFlows that are not visible to the caller are omitted from the result. Which permissions are required to see a flow depends on the flow service implementation.\n\nIf no flow service is bound (i.e. if no plugin that provides a flow service is installed) `405 Method Not Allowed` is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1325,7 +1325,7 @@
   {
     "name": "getChangesChangeIdFlowsActions",
     "title": "Getchangeschangeidflowsactions",
-    "description": "Lists the flows actions that are configured for the given change.",
+    "description": "Lists the flows actions that are configured for the given change.\n\nAs result a list of FlowActionTypeInfo entries is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1357,7 +1357,7 @@
   {
     "name": "getChangesChangeIdFlowsFlowId",
     "title": "Getchangeschangeidflowsflowid",
-    "description": "Gets a flow on the change.",
+    "description": "Gets a flow on the change.\n\nIf the flow exists, but is not visible to the caller `404 Not Found` is returned. Which permissions are required to see a flow depends on the flow service implementation.\n\nIf no flow service is bound (i.e. if no plugin that provides a flow service is installed) `405 Method Not Allowed` is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1449,7 +1449,7 @@
   {
     "name": "getChangesChangeIdIsFlowsEnabled",
     "title": "Getchangeschangeidisflowsenabled",
-    "description": "Returns whether flows are enabled for this change.",
+    "description": "Returns whether flows are enabled for this change.\n\nAs result an IsFlowsEnabledInfo entity is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1477,7 +1477,7 @@
   {
     "name": "getChangesChangeIdMessage",
     "title": "Getchangeschangeidmessage",
-    "description": "Returns the commit message of the change (from the current patch set).",
+    "description": "Returns the commit message of the change (from the current patch set).\n\nThe commit message is returned as a CommitMessageInfo entity.\n\nResponse",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1505,7 +1505,7 @@
   {
     "name": "getChangesChangeIdMessages",
     "title": "Getchangeschangeidmessages",
-    "description": "Lists the messages of a change as ChangeMessageInfo entities.",
+    "description": "Lists all the messages of a change including detailed account information.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1569,7 +1569,7 @@
   {
     "name": "getChangesChangeIdMetaDiff",
     "title": "Getchangeschangeidmetadiff",
-    "description": "Retrieves the difference between two historical states of a change by specifying the old=SHA-1 and the meta=SHA-1 parameters.",
+    "description": "Retrieves the difference between two historical states of a change by specifying the `old=SHA-1` and the `meta=SHA-1` parameters.\n\nIf the `old` parameter is not provided, the parent of the `meta` SHA-1 is used. If the `meta` parameter is not provided, the current state of the change is used. If neither are provided, the difference between the current state of the change and its previous state is returned.\n\nAdditional fields can be obtained by adding `o` parameters, analogous to Get Change, and the same concerns for Get Change hold for this endpoint too. Fields are described in Query Changes.\n\nIf the provided SHA-1 for `meta` is not reachable as a NoteDb state, the status code 412 is returned. If the SHA-1 for `old` is not reachable, the difference between the change at state `meta` and an empty change is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1612,7 +1612,7 @@
   {
     "name": "getChangesChangeIdPureRevert",
     "title": "Getchangeschangeidpurerevert",
-    "description": "Check if the given change is a pure revert of the change it references in revertOf. Optionally, the query parameter o can be passed in to specify a commit (SHA-1 in 40 digit hex representation) to check against. It takes precedence over revertOf. If the change has no reference in revertOf, the parameter is mandatory.",
+    "description": "Check if the given change is a pure revert of the change it references in `revertOf`. Optionally, the query parameter `o` can be passed in to specify a commit (SHA-1 in 40 digit hex representation) to check against. It takes precedence over `revertOf`. If the change has no reference in `revertOf`, the parameter is mandatory.\n\nAs response a PureRevertInfo entity is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1677,7 +1677,7 @@
   {
     "name": "getChangesChangeIdReviewers",
     "title": "Getchangeschangeidreviewers",
-    "description": "Lists the reviewers of a change as ReviewerInfo entities.",
+    "description": "Lists the reviewers of a change.\n\nAs result a list of ReviewerInfo entries is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1709,7 +1709,7 @@
   {
     "name": "getChangesChangeIdReviewersReviewerId",
     "title": "Getchangeschangeidreviewersreviewerid",
-    "description": "Retrieves a reviewer of a change.",
+    "description": "Retrieves a reviewer of a change.\n\nAs response a ReviewerInfo entity is returned that describes the reviewer.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1809,7 +1809,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdActions",
     "title": "Getchangeschangeidrevisionsrevisionidactions",
-    "description": "Retrieves revision actions of the revision of a change.",
+    "description": "Retrieves revision actions of the revision of a change.\n\nThe response includes an `aiReview` entry only when the caller's `aiReview` permission is denied for the change. The entry is omitted when the permission is allowed (default) or when the permission backend errors; absence is treated by the UI as \"allowed\", preserving backwards compatibility with servers that do not emit the entry.\n\nThe response is a flat map of possible revision REST endpoint names mapped to their ActionInfo.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1841,7 +1841,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdArchive",
     "title": "Getchangeschangeidrevisionsrevisionidarchive",
-    "description": "Retrieves an archive of the files in a revision.",
+    "description": "Retrieves an archive of the files in a revision.\n\nThe archive format is specified with the `format` request parameter. The supported formats depend on the server configuration; typical values are `tgz`, `tar`, `tbz2` and `txz`. The response body is the binary content of the archive.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1880,7 +1880,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdComments",
     "title": "Getchangeschangeidrevisionsrevisionidcomments",
-    "description": "Lists the published comments of a revision, grouped by file path.",
+    "description": "Lists the published comments of a revision.\n\nAs result a map is returned that maps the file path to a list of CommentInfo entries. The entries in the map are sorted by file path and only include file (or inline) comments. Use the Get Change Detail endpoint to retrieve the general change message (or comment).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1948,7 +1948,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdCommit",
     "title": "Getchangeschangeidrevisionsrevisionidcommit",
-    "description": "Retrieves the commit of a revision as a CommitInfo entity.",
+    "description": "Retrieves a parsed commit of a revision.\n\nAdding query parameter `links` (for example `/changes/.../commit?links`) returns a CommitInfo with the additional field `web_links`.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1983,7 +1983,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdDescription",
     "title": "Getchangeschangeidrevisionsrevisioniddescription",
-    "description": "Retrieves the description of a patch set.",
+    "description": "Retrieves the description of a patch set.\n\nIf the patch set does not have a description an empty string is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2019,7 +2019,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdDrafts",
     "title": "Getchangeschangeidrevisionsrevisioniddrafts",
-    "description": "Lists the draft comments of the calling user on a revision, grouped by file path.",
+    "description": "Lists the draft comments of a revision that belong to the calling user.\n\nReturns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2051,7 +2051,7 @@
   {
     "name": "putChangesChangeIdRevisionsRevisionIdDrafts",
     "title": "Putchangeschangeidrevisionsrevisioniddrafts",
-    "description": "Creates a draft comment on a revision.",
+    "description": "Creates a draft comment on a revision.\n\nThe new draft comment must be provided in the request body inside a CommentInput entity.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2254,7 +2254,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdFiles",
     "title": "Getchangeschangeidrevisionsrevisionidfiles",
-    "description": "Lists the files that were added, modified, or deleted in a revision.",
+    "description": "Lists the files that were modified, added or deleted in a revision.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2298,7 +2298,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdFilesFileIdBlame",
     "title": "Getchangeschangeidrevisionsrevisionidfilesfileidblame",
-    "description": "Gets the blame of a file from a certain revision.",
+    "description": "Gets the blame of a file from a certain revision.\n\nThe `base` parameter can be specified to control the base patch set from which the blame should be generated.\n\nIf a `.git-blame-ignore-revs` file is present at the root of the repository in the revision being blamed, the revisions listed in it are ignored when computing the blame.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2341,7 +2341,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdFilesFileIdContent",
     "title": "Getchangeschangeidrevisionsrevisionidfilesfileidcontent",
-    "description": "Gets the content of a file from a certain revision.",
+    "description": "Gets the content of a file from a certain revision.\n\nThe optional, integer-valued `parent` parameter can be specified to request the named file from a parent commit of the specified revision. The value is the 1-based index of the parent's position in the commit object. If the parameter is omitted or the value is non-positive, the patch set is referenced.\n\nAlternatively, if the only value of the Accept request header is `application/json` the content is returned as JSON string and `X-FYI-Content-Encoding` is set to `json`.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2384,7 +2384,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdFilesFileIdDiff",
     "title": "Getchangeschangeidrevisionsrevisionidfilesfileiddiff",
-    "description": "Gets the diff of a file from a certain revision.",
+    "description": "Gets the diff of a file from a certain revision.\n\nThe `whitespace` parameter can be specified to control how whitespace differences are reported in the result. Valid values are `IGNORE_NONE`, `IGNORE_TRAILING`, `IGNORE_LEADING_AND_TRAILING` or `IGNORE_ALL`.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2438,7 +2438,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdFilesFileIdDownload",
     "title": "Getchangeschangeidrevisionsrevisionidfilesfileiddownload",
-    "description": "Downloads the content of a file from a certain revision, in a safe format that poses no risk for inadvertent execution of untrusted code.",
+    "description": "Downloads the content of a file from a certain revision, in a safe format that poses no risk for inadvertent execution of untrusted code.\n\nIf the content type is defined as safe, the binary file content is returned verbatim. If the content type is not safe, the file is stored inside a ZIP file, containing a single entry with a random, unpredictable name having the same base and suffix as the true filename. The ZIP file is returned in verbatim binary form.\n\nSee Gerrit config documentation for information about safe file type configuration.\n\nThe HTTP resource Content-Type is dependent on the file type: the applicable type for safe files, or \"application/zip\" for unsafe files.\n\nThe optional, integer-valued `parent` parameter can be specified to request the named file from a parent commit of the specified revision. The value is the 1-based index of the parent's position in the commit object. If the parameter is omitted or the value non-positive, the patch set is referenced.\n\nFilenames are decorated with a suffix of `_new` for the current patch, `_old` for the only parent, or `_oldN` for the Nth parent of many.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2481,7 +2481,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdFixesFixIdPreview",
     "title": "Getchangeschangeidrevisionsrevisionidfixesfixidpreview",
-    "description": "Gets the diffs of all files for a certain \\{fix-id\\}. As response, a map of DiffInfo entities is returned that describes the diffs.",
+    "description": "Gets the diffs of all files for a certain <<fix-id,\\{fix-id\\}>>. As response, a map of DiffInfo entities is returned that describes the diffs.\n\nEach DiffInfo is the differences between the patch set indicated by revision-id and a virtual patch set with the applied fix.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2517,7 +2517,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdMergeable",
     "title": "Getchangeschangeidrevisionsrevisionidmergeable",
-    "description": "Returns whether a revision can be merged into the destination branch as a MergeableInfo entity.",
+    "description": "Gets the method the server will use to submit (merge) the change and an indicator if the change is currently mergeable.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2552,7 +2552,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdMergelist",
     "title": "Getchangeschangeidrevisionsrevisionidmergelist",
-    "description": "Returns the list of commits that are being integrated into a target branch by a merge commit. By default the first parent is assumed to be uninteresting. By using the parent option another parent can be set as uninteresting (parents are 1-based).",
+    "description": "Returns the list of commits that are being integrated into a target branch by a merge commit. By default the first parent is assumed to be uninteresting. By using the `parent` option another parent can be set as uninteresting (parents are 1-based).\n\nThe list of commits is returned as a list of CommitInfo entities. Web links are only included if the `links` option was set.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2586,7 +2586,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdPatch",
     "title": "Getchangeschangeidrevisionsrevisionidpatch",
-    "description": "Returns the formatted patch of a revision (base64-encoded unless the raw content type is requested).",
+    "description": "Gets the formatted patch for one revision.\n\nAdding query parameter `zip` (for example `/changes/.../patch?zip`) returns the patch as a single file inside of a ZIP archive. Clients can expand the ZIP to obtain the plain text patch, avoiding the need for a base64 decoding step. This option implies `download`.\n\nAdding query parameter `raw` (for example `/changes/.../patch?raw`) will return the patch as a plain-text patch file.\n\nQuery parameter `download` (e.g. `/changes/.../patch?download`) will suggest the browser save the patch as `commitsha1.diff.base64`, for later processing by command line tools.\n\nIf the `path` parameter is set, the returned content is a diff of the single file that the path refers to.\n\nIf the `parent` parameter is set, the value is used as the 1-based index of the parent's position in the commit object and the returned content is a diff compared to that parent.\n\nAdding query parameter `context` (e.g. `/changes/.../patch?context=10`) sets the number of context lines that are displayed in the patch. If the context is not set, the default of 3 is used. It can also be abbreviated as `U`.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2640,7 +2640,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdPortedComments",
     "title": "Getchangeschangeidrevisionsrevisionidportedcomments",
-    "description": "Ports comments of other revisions to the requested revision.",
+    "description": "Ports comments of other revisions to the requested revision.\n\nOnly comments added on earlier patchsets are ported. That set of comments is filtered even further due to some additional rules. Callers of this endpoint shouldn't rely on the exact logic of which comments are ported as that logic might change in the future. Instead, callers must be able to handle any smaller/larger set of comments returned by this endpoint.\n\nTypically, a comment thread is returned fully or excluded fully. However, draft comments are ignored and not returned via this endpoint.\n\nThe returned comments are organized in a map of file path to CommentInfo entries in the same fashion as for the List Revision Comments endpoint. The map is filled with the original comment attributes except for these attributes: `path`, `line`, and `range` point to the computed position in the target revision. If the exactly correct position can't be determined, those fields will be filled with the next best position. That can also mean not filling the `line` or `range` attribute anymore and thus converting the comment to a file comment (or even moving the comment to a different file or the patchset level). Callers of this endpoint must be able to deal with this and not rely on the original comment position.\n\nIt's possible that this endpoint returns different CommentInfo entries with the same comment UUID. This is not a bug but a feature. If a comment appears on a file which Gerrit recognizes as copied between patchsets, the ported version of this comment consists of two ported instances having the same UUID but different `file`/`line`/`range` positions. Callers must be able to handle this situation.\n\nRepeated calls of this endpoint might produce different results. Internal errors during the position computation are mapped to fallback locations for affected comments. Those errors might have vanished on later calls, upon which this endpoint returns the actually mapped position. In addition, comments can be deleted and draft comments can be published, upon which the set of ported comments may change.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2672,7 +2672,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdPortedDrafts",
     "title": "Getchangeschangeidrevisionsrevisionidporteddrafts",
-    "description": "Ports draft comments of other revisions to the requested revision.",
+    "description": "Ports draft comments of other revisions to the requested revision.\n\nThis endpoint behaves similarly to the List Ported Comments endpoint. With this endpoint, only draft comments of the calling user are ported, though. If a draft comment is a reply to a published comment, only the ported draft comment is returned.\n\nDepending on the filtering rules, it's possible that this endpoint returns a draft comment which is a reply to a comment thread which is not returned by the List Ported Comments endpoint. That's intended behavior. Callers must be able to handle this situation.\n\nDifferent than the List Ported Comments endpoint, the `author` of the returned comments is not filled for this endpoint as only comments of the calling user are returned.\n\nThis endpoint requires authentication.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2704,7 +2704,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdRelated",
     "title": "Getchangeschangeidrevisionsrevisionidrelated",
-    "description": "Lists the changes related to a revision by ancestry as a RelatedChangesInfo entity.",
+    "description": "Retrieves related changes of a revision. Related changes are changes that either depend on, or are dependencies of the revision.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2742,7 +2742,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdReview",
     "title": "Getchangeschangeidrevisionsrevisionidreview",
-    "description": "Retrieves a change with the review-relevant fields (labels, messages) for a revision.",
+    "description": "Retrieves a review of a revision.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2770,7 +2770,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdReviewers",
     "title": "Getchangeschangeidrevisionsrevisionidreviewers",
-    "description": "Lists the reviewers of a revision.",
+    "description": "Lists the reviewers of a revision.\n\nPlease note that only the current revision is supported.\n\nAs result a list of ReviewerInfo entries is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2806,7 +2806,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdReviewersReviewerId",
     "title": "Getchangeschangeidrevisionsrevisionidreviewersreviewerid",
-    "description": "Retrieves a reviewer of a change.",
+    "description": "Retrieves a reviewer of a change.\n\nAs response a ReviewerInfo entity is returned that describes the reviewer.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2846,7 +2846,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdReviewersReviewerId_2",
     "title": "Getchangeschangeidrevisionsrevisionidreviewersreviewerid 2",
-    "description": "Lists the votes for a specific reviewer of the revision.",
+    "description": "Lists the votes for a specific reviewer of the revision.\n\nPlease note that only the current revision is supported.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2882,7 +2882,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdRobotcomments",
     "title": "Getchangeschangeidrevisionsrevisionidrobotcomments",
-    "description": "Lists the robot comments of a revision.",
+    "description": "Lists the robot comments of a revision.\n\nAs result a map is returned that maps the file path to a list of CommentInfo entries. The entries in the map are sorted by file path.\n\n[NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the `fix_suggestions` field on CommentInfo instead.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2910,7 +2910,7 @@
   {
     "name": "getChangesChangeIdRevisionsRevisionIdRobotcommentsRobotC",
     "title": "Getchangeschangeidrevisionsrevisionidrobotcommentsrobotc",
-    "description": "Retrieves a robot comment of a revision.",
+    "description": "Retrieves a robot comment of a revision.\n\nAs response a CommentInfo entity is returned.\n\n[NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the `fix_suggestions` field on CommentInfo instead.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2978,7 +2978,7 @@
   {
     "name": "getChangesChangeIdRobotcomments",
     "title": "Getchangeschangeidrobotcomments",
-    "description": "Lists the robot comments of all revisions of the change.",
+    "description": "Lists the robot comments of all revisions of the change.\n\nReturns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path.\n\n[NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the `fix_suggestions` field on CommentInfo instead.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3002,7 +3002,7 @@
   {
     "name": "getChangesChangeIdSubmittedTogether",
     "title": "Getchangeschangeidsubmittedtogether",
-    "description": "Computes list of all changes which are submitted when Submit is called for this change, including the current change itself.",
+    "description": "Computes list of all changes which are submitted when Submit is called for this change, including the current change itself.\n\nIf the `o=NON_VISIBLE_CHANGES` query parameter is not passed, then instead of a SubmittedTogetherInfo entity, the response is a list of changes, or a 403 response with a message if the set of changes to be submitted with this change includes changes the caller cannot read.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3036,7 +3036,7 @@
   {
     "name": "getChangesChangeIdSuggestReviewers",
     "title": "Getchangeschangeidsuggestreviewers",
-    "description": "Suggest the reviewers for a given query q and result limit n. If result limit is not passed, then the default 10 is used.",
+    "description": "Suggest the reviewers for a given query `q` and result limit `n`. If result limit is not passed, then the default 10 is used.\n\nThis REST endpoint only suggests accounts that\n\nTo suggest CCs `reviewer-state=CC` can be specified as additional URL parameter. This includes existing reviewers in the result, but excludes existing CCs.\n\n--",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3080,7 +3080,7 @@
   {
     "name": "getChangesChangeIdTopic",
     "title": "Getchangeschangeidtopic",
-    "description": "Retrieves the topic of a change.",
+    "description": "Retrieves the topic of a change.\n\nIf the change does not have a topic an empty string is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3140,7 +3140,7 @@
   {
     "name": "getConfigServerCaches",
     "title": "Getconfigservercaches",
-    "description": "Lists the caches of the server. Caches defined by plugins are included.",
+    "description": "Lists the caches of the server. Caches defined by plugins are included.\n\n+ E.g. this could be used to flush all caches: +",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3193,7 +3193,7 @@
   {
     "name": "getConfigServerCapabilities",
     "title": "Getconfigservercapabilities",
-    "description": "Lists the capabilities that are available in the system. There are two kinds of capabilities: core and plugin-owned capabilities.",
+    "description": "Lists the capabilities that are available in the system. There are two kinds of capabilities: core and plugin-owned capabilities.\n\nAs result a map of CapabilityInfo entities is returned.\n\nThe entries in the map are sorted by capability ID.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -3215,7 +3215,7 @@
   {
     "name": "getConfigServerExperiments",
     "title": "Getconfigserverexperiments",
-    "description": "Lists the experiments that are available in the system.",
+    "description": "Lists the experiments that are available in the system.\n\nRequires the caller to have the Administrate Server global capability.\n\nAs result a map of experiment names to Experiment entities is returned.\n\nThe entries in the map are sorted by experiment name.\n\n--\n\n--",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3241,7 +3241,7 @@
   {
     "name": "getConfigServerExperimentsExperimentId",
     "title": "Getconfigserverexperimentsexperimentid",
-    "description": "Retrieves the details of the experiment with the given name.",
+    "description": "Retrieves the details of the experiment with the given name.\n\nRequires the caller to have the Administrate Server global capability.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3269,7 +3269,7 @@
   {
     "name": "getConfigServerIndexes",
     "title": "Getconfigserverindexes",
-    "description": "Lists the indexes used by Gerrit. It provides details about the index versions, which index version is used to search and which versions are written to.",
+    "description": "Lists the indexes used by Gerrit. It provides details about the index versions, which index version is used to search and which versions are written to.\n\nThis endpoint requires the Maintain Server capability.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -3383,7 +3383,7 @@
   {
     "name": "getConfigServerInfo",
     "title": "Getconfigserverinfo",
-    "description": "Returns the public configuration of the Gerrit server as a ServerInfo entity.",
+    "description": "Returns the information about the Gerrit server configuration.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -3405,7 +3405,7 @@
   {
     "name": "getConfigServerLabels",
     "title": "Getconfigserverlabels",
-    "description": "Lists the globally defined labels (labels that are added programmatically via the LabelType extension point).",
+    "description": "Lists the globally defined labels (labels that are added programmatically via the LabelType extension point).\n\nAs result a list of labels as LabelDefinitionInfo entities is returned.\n\nThe entries in the list are sorted by label name.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -3431,7 +3431,7 @@
   {
     "name": "getConfigServerMetrics",
     "title": "Getconfigservermetrics",
-    "description": "Lists the metrics of the server, returning a map of metric name to a MetricInfo entity.",
+    "description": "Lists the metrics of the server, returning a map of metric name to a MetricInfo entity.\n\nThe `prefix` request parameter limits the result to metrics whose name starts with the given prefix. The `data-only` request parameter returns only the metric values, omitting the field metadata.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3463,7 +3463,7 @@
   {
     "name": "getConfigServerMetricsMetricId",
     "title": "Getconfigservermetricsmetricid",
-    "description": "Retrieves a single metric of the server. The metric name is used as the \\{metric-id\\} and must be URL-encoded because it may contain slashes.",
+    "description": "Retrieves a single metric of the server. The metric name is used as the `\\{metric-id\\}` and must be URL-encoded because it may contain slashes.\n\nAs response a MetricInfo entity is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3560,7 +3560,7 @@
   {
     "name": "getConfigServerSubmitRequirements",
     "title": "Getconfigserversubmitrequirements",
-    "description": "Lists the globally defined submit requirements (submit requirements that are added programmatically via the SubmitRequirement extension point).",
+    "description": "Lists the globally defined submit requirements (submit requirements that are added programmatically via the SubmitRequirement extension point).\n\nAs result a list of submit-requirements as SubmitRequirementInfo entities is returned.\n\nThe entries in the list are sorted by submit requirement name.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -3586,7 +3586,7 @@
   {
     "name": "getConfigServerSummary",
     "title": "Getconfigserversummary",
-    "description": "Retrieves a summary of the current server state.",
+    "description": "Retrieves a summary of the current server state.\n\nThe caller must be a member of a group that is granted the Administrate Server capability.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3612,7 +3612,7 @@
   {
     "name": "getConfigServerTasks",
     "title": "Getconfigservertasks",
-    "description": "Lists the tasks from the background work queues that the Gerrit daemon is currently performing, or will perform in the near future.",
+    "description": "Lists the tasks from the background work queues that the Gerrit daemon is currently performing, or will perform in the near future.\n\nGerrit contains an internal scheduler, similar to cron, that it uses to queue and dispatch both short and long term tasks.\n\nTasks that are completed or canceled exit the queue very quickly once they enter this state, but it can be possible to observe tasks in these states.\n\nEnd-users may see a task only if they can also see the project the task is associated with. Tasks operating on other projects, or that do not have a specific project, are hidden.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3645,7 +3645,7 @@
   {
     "name": "getConfigServerTasksTaskId",
     "title": "Getconfigservertaskstaskid",
-    "description": "Retrieves a task from the background work queue that the Gerrit daemon is currently performing, or will perform in the near future.",
+    "description": "Retrieves a task from the background work queue that the Gerrit daemon is currently performing, or will perform in the near future.\n\nEnd-users may see a task only if they can also see the project the task is associated with. Tasks operating on other projects, or that do not have a specific project, are hidden.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3721,7 +3721,7 @@
   {
     "name": "getGroups",
     "title": "Getgroups",
-    "description": "Lists the internal groups visible to the caller.",
+    "description": "Lists the groups accessible by the caller. This is the same as using the ls-groups command over SSH, and accepts the same options as query parameters.\n\nAs result a map is returned that maps the group names to GroupInfo entries. The entries in the map are sorted by group name.\n\nget::/groups/\n\nIf the number of groups matching the query exceeds either the internal limit or a supplied `limit` query parameter, the last group object has a `_more_groups: true` JSON field set.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3791,7 +3791,7 @@
   {
     "name": "getGroupsGroupId",
     "title": "Getgroupsgroupid",
-    "description": "Retrieves a single group as a GroupInfo entity.",
+    "description": "Retrieves a group.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3819,7 +3819,7 @@
   {
     "name": "getGroupsGroupIdDescription",
     "title": "Getgroupsgroupiddescription",
-    "description": "Retrieves the description of a group.",
+    "description": "Retrieves the description of a group.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.\n\nIf the group does not have a description an empty string is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3879,7 +3879,7 @@
   {
     "name": "getGroupsGroupIdGroups",
     "title": "Getgroupsgroupidgroups",
-    "description": "Lists the direct subgroups of a group.",
+    "description": "Lists the direct subgroups of a group.\n\nAs result a list of GroupInfo entries is returned. The entries in the list are sorted by group name and UUID.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3943,7 +3943,7 @@
   {
     "name": "getGroupsGroupIdLogAudit",
     "title": "Getgroupsgroupidlogaudit",
-    "description": "Gets the audit log of a Gerrit internal group.",
+    "description": "Gets the audit log of a Gerrit internal group.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3975,7 +3975,7 @@
   {
     "name": "getGroupsGroupIdMembers",
     "title": "Getgroupsgroupidmembers",
-    "description": "Lists the direct members of a Gerrit internal group.",
+    "description": "Lists the direct members of a Gerrit internal group.\n\nAs result a list of detailed AccountInfo entries is returned. The entries in the list are sorted by full name, preferred email and id.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4102,7 +4102,7 @@
   {
     "name": "getGroupsGroupIdOwner",
     "title": "Getgroupsgroupidowner",
-    "description": "Retrieves the owner group of a Gerrit internal group.",
+    "description": "Retrieves the owner group of a Gerrit internal group.\n\nThis endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4130,7 +4130,7 @@
   {
     "name": "getPlugins",
     "title": "Getplugins",
-    "description": "Lists the plugins installed on the Gerrit server. Only the enabled plugins are returned unless the all option is specified.",
+    "description": "Lists the plugins installed on the Gerrit server. Only the enabled plugins are returned unless the `all` option is specified.\n\nTo be allowed to see the installed plugins, a user must be a member of a group that is granted the 'View Plugins' capability or the 'Administrate Server' capability.\n\nAs result a map is returned that maps the plugin IDs to PluginInfo entries. The entries in the map are sorted by plugin ID.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4199,7 +4199,7 @@
   {
     "name": "getProjects",
     "title": "Getprojects",
-    "description": "Lists the projects accessible by the caller, optionally filtered by prefix, regex, or substring.",
+    "description": "Lists the projects accessible by the caller. This is the same as using the ls-projects command over SSH, and accepts the same options as query parameters.\n\nAs result a map is returned that maps the project names to ProjectInfo entries. The entries in the map are sorted by project name.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4263,7 +4263,7 @@
   {
     "name": "getProjectsProjectId",
     "title": "Getprojectsprojectid",
-    "description": "Retrieves a single project as a ProjectInfo entity.",
+    "description": "Retrieves a project.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4291,7 +4291,7 @@
   {
     "name": "getProjectsProjectIdHEAD",
     "title": "Getprojectsprojectidhead",
-    "description": "Retrieves for a project the name of the branch to which HEAD points.",
+    "description": "Retrieves for a project the name of the branch to which `HEAD` points.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4323,7 +4323,7 @@
   {
     "name": "getProjectsProjectIdAccess",
     "title": "Getprojectsprojectidaccess",
-    "description": "Lists the access rights for a single project.",
+    "description": "Lists the access rights for a single project.\n\nAs result a ProjectAccessInfo entity is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4351,7 +4351,7 @@
   {
     "name": "getProjectsProjectIdBranches",
     "title": "Getprojectsprojectidbranches",
-    "description": "Lists the branches of a project as BranchInfo entities.",
+    "description": "List the branches of a project.\n\nAs result a list of BranchInfo entries is returned.\n\nIf the `limit` parameter was set and the number of branches is larger than the `limit`, the response header `X-GERRIT-NEXT-PAGE-TOKEN` will be set. Clients can pass this token with subsequent requests (using the `next-page-token` request parameter) for pagination to skip over previous results.\n\nNext-page-token(t):: Skips over previous results. Cannot be set simultaneously with the `Skip` parameter, and also must be set to an exact token received by the server in a previous call, otherwise the request would fail with `400 Bad Request`.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4470,7 +4470,7 @@
   {
     "name": "getProjectsProjectIdBranchesBranchIdFilesFileIdDiff",
     "title": "Getprojectsprojectidbranchesbranchidfilesfileiddiff",
-    "description": "Gets the diff for a single file between two commits. The base query parameter is required (same as Diff Between Commits).",
+    "description": "Gets the diff for a single file between two commits. The `base` query parameter is required (same as <<diff-commits,Diff Between Commits>>).\n\nThe response format is identical to the Get Diff endpoint for changes.\n\n`IGNORE_TRAILING`, `IGNORE_LEADING_AND_TRAILING` (default), and `IGNORE_ALL`.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4515,7 +4515,7 @@
   {
     "name": "getProjectsProjectIdBranchesBranchIdMergeable",
     "title": "Getprojectsprojectidbranchesbranchidmergeable",
-    "description": "Gets whether the source is mergeable with the target branch.",
+    "description": "Gets whether the source is mergeable with the target branch.\n\nThe `source` query parameter is required, which can be anything that could be resolved to a commit, and is visible to the caller. See examples of the `source` attribute in MergeInput.\n\nAlso takes an optional parameter `strategy`, which can be `recursive`, `resolve`, `simple-two-way-in-core`, `ours` or `theirs`, default will use project settings.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4554,7 +4554,7 @@
   {
     "name": "getProjectsProjectIdBranchesBranchIdReflog",
     "title": "Getprojectsprojectidbranchesbranchidreflog",
-    "description": "Gets the reflog of a certain branch.",
+    "description": "Gets the reflog of a certain branch.\n\nThe caller must be project owner.\n\nThe get reflog endpoint also accepts a limit integer in the `n` parameter. This limits the results to show the last `n` reflog entries.\n\nQuery the last 25 reflog entries.\n\nThe reflog can also be filtered by timestamp by specifying the `from` and `to` parameters. The timestamp for `from` and `to` must be given as UTC in the following format: `yyyyMMdd_HHmm`.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4601,7 +4601,7 @@
   {
     "name": "getProjectsProjectIdBranchesBranchIdSuggestReviewers",
     "title": "Getprojectsprojectidbranchesbranchidsuggestreviewers",
-    "description": "Suggest the reviewers for a given query q and result limit n. If result limit is not passed, then the default 10 is used.",
+    "description": "Suggest the reviewers for a given query `q` and result limit `n`. If result limit is not passed, then the default 10 is used.\n\nThis REST endpoint only suggests accounts that",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4681,7 +4681,7 @@
   {
     "name": "getProjectsProjectIdCheckAccess",
     "title": "Getprojectsprojectidcheckaccess",
-    "description": "This command runs access checks for other users. This requires the View Access global capability.",
+    "description": "This command runs access checks for other users. This requires the View Access global capability.\n\nThe result is a AccessCheckInfo entity detailing the access of the given user for the given project, project-ref, or project-permission-ref combination.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4756,7 +4756,7 @@
   {
     "name": "getProjectsProjectIdChildrenChildProjectId",
     "title": "Getprojectsprojectidchildrenchildprojectid",
-    "description": "Retrieves a child project. If a non-direct child project should be retrieved the parameter recursive must be set.",
+    "description": "Retrieves a child project. If a non-direct child project should be retrieved the parameter `recursive` must be set.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4791,7 +4791,7 @@
   {
     "name": "getProjectsProjectIdCommitsCommitId",
     "title": "Getprojectsprojectidcommitscommitid",
-    "description": "Retrieves a commit of a project.",
+    "description": "Retrieves a commit of a project.\n\nThe commit must be visible to the caller.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4823,7 +4823,7 @@
   {
     "name": "getProjectsProjectIdCommitsCommitIdDiff",
     "title": "Getprojectsprojectidcommitscommitiddiff",
-    "description": "Lists the files that differ between two commits. This is useful for comparing commits across multiple changes (similar to a pull request diff).",
+    "description": "Lists the files that differ between two commits. This is useful for comparing commits across multiple changes (similar to a pull request diff).\n\nThe `base` query parameter is required and must be a 40-character SHA-1 commit ID. The commits must be in an ancestor/descendant relationship. All commits in the path between the base commit and the target commit must be visible to the caller. Private changes that the caller cannot access will result in a 404 error.\n\nThe `name-only` option is also required; requests without it are rejected with `400 Bad Request`.\n\nThe response format is identical to the List Files endpoint for changes.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4861,7 +4861,7 @@
   {
     "name": "getProjectsProjectIdCommitsCommitIdFiles",
     "title": "Getprojectsprojectidcommitscommitidfiles",
-    "description": "Lists the files that were modified, added or deleted in a commit.",
+    "description": "Lists the files that were modified, added or deleted in a commit.\n\nThe integer-valued request parameter `parent` changes the response to return a list of the files which are different in this commit compared to the given parent commit. This is useful for supporting review of merge commits. The value is the 1-based index of the parent's position in the commit object. If the value 0 is used for `parent`, the default base commit will be used, which is the only parent for commits having one parent or the auto-merge commit otherwise.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4936,7 +4936,7 @@
   {
     "name": "getProjectsProjectIdCommitsCommitIdFilesFileIdDiff",
     "title": "Getprojectsprojectidcommitscommitidfilesfileiddiff",
-    "description": "Gets the diff for a single file between two commits. The base query parameter is required (same as Diff Between Commits).",
+    "description": "Gets the diff for a single file between two commits. The `base` query parameter is required (same as <<diff-commits,Diff Between Commits>>).\n\nThe response format is identical to the Get Diff endpoint for changes.\n\n`IGNORE_TRAILING`, `IGNORE_LEADING_AND_TRAILING` (default), and `IGNORE_ALL`.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4981,7 +4981,7 @@
   {
     "name": "getProjectsProjectIdCommitsCommitIdIn",
     "title": "Getprojectsprojectidcommitscommitidin",
-    "description": "Retrieves the branches and tags in which a change is included. As result an IncludedInInfo entity is returned.",
+    "description": "Retrieves the branches and tags in which a change is included. As result an IncludedInInfo entity is returned.\n\nBranches that are not visible to the calling user according to the project's read permissions are filtered out from the result.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5013,7 +5013,7 @@
   {
     "name": "getProjectsProjectIdCommitsIn",
     "title": "Getprojectsprojectidcommitsin",
-    "description": "Gets refs in which the specified commits were merged into. Returns a map of commits to sets of full ref names.",
+    "description": "Gets refs in which the specified commits were merged into. Returns a map of commits to sets of full ref names.\n\nOne or more `commit` query parameters are required and each specifies a commit-id (SHA-1 in 40 digit hex representation). Commits will not be contained in the map if they do not exist or are not reachable from visible, specified refs.\n\nOne or more `ref` query parameters are required and each specifies a full ref name. Refs which are not visible to the calling user according to the project's read permissions and refs which do not exist will be filtered out from the result.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5055,7 +5055,7 @@
   {
     "name": "getProjectsProjectIdConfig",
     "title": "Getprojectsprojectidconfig",
-    "description": "Gets some configuration information about a project. Note that this config info is not simply the contents of project.config; it generally contains fields that may have been inherited from parent projects.",
+    "description": "Gets some configuration information about a project. Note that this config info is not simply the contents of `project.config`; it generally contains fields that may have been inherited from parent projects.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5083,7 +5083,7 @@
   {
     "name": "getProjectsProjectIdDashboards",
     "title": "Getprojectsprojectiddashboards",
-    "description": "List custom dashboards for a project.",
+    "description": "List custom dashboards for a project.\n\nAs result a list of DashboardInfo entries is returned.\n\nget::/projects/All-Projects/dashboards/",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5153,7 +5153,7 @@
   {
     "name": "getProjectsProjectIdDescription",
     "title": "Getprojectsprojectiddescription",
-    "description": "Retrieves the description of a project.",
+    "description": "Retrieves the description of a project.\n\nIf the project does not have a description an empty string is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5185,7 +5185,7 @@
   {
     "name": "getProjectsProjectIdLabels",
     "title": "Getprojectsprojectidlabels",
-    "description": "Lists the labels that are defined in this project.",
+    "description": "Lists the labels that are defined in this project.\n\nThe calling user must have read access to the `refs/meta/config` branch of the project.\n\nIf the specified ref does not exist, the request will fail with `409 Conflict`.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5223,7 +5223,7 @@
   {
     "name": "getProjectsProjectIdLabelsLabelId",
     "title": "Getprojectsprojectidlabelslabelid",
-    "description": "Retrieves the definition of a label that is defined in this project.",
+    "description": "Retrieves the definition of a label that is defined in this project.\n\nThe calling user must have read access to the `refs/meta/config` branch of the project.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5255,7 +5255,7 @@
   {
     "name": "getProjectsProjectIdParent",
     "title": "Getprojectsprojectidparent",
-    "description": "Retrieves the name of a project's parent project. For the All-Projects root project an empty string is returned.",
+    "description": "Retrieves the name of a project's parent project. For the `All-Projects` root project an empty string is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5315,7 +5315,7 @@
   {
     "name": "getProjectsProjectIdSubmitRequirements",
     "title": "Getprojectsprojectidsubmitrequirements",
-    "description": "Retrieves a list of all submit requirements for this project. The inherited parameter can be supplied to also list submit requirements from parent projects.",
+    "description": "Retrieves a list of all submit requirements for this project. The `inherited` parameter can be supplied to also list submit requirements from parent projects.\n\nThe calling user must have read access to the `refs/meta/config` branch of the project. If the `inherited` option is used, the caller must have read access to the `refs/meta/config` branch of all parent projects as well.\n\nAs response a list of SubmitRequirementInfo entities is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5350,7 +5350,7 @@
   {
     "name": "getProjectsProjectIdSubmitRequirementsSubmitRequirementI",
     "title": "Getprojectsprojectidsubmitrequirementssubmitrequirementi",
-    "description": "Retrieves the definition of a submit requirement that is defined in this project.",
+    "description": "Retrieves the definition of a submit requirement that is defined in this project.\n\nThe calling user must have read access to the `refs/meta/config` branch of the project.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5382,7 +5382,7 @@
   {
     "name": "getProjectsProjectIdSubmitRequirementsTemplates",
     "title": "Getprojectsprojectidsubmitrequirementstemplates",
-    "description": "Retrieves submit requirement templates configured in project.config and in its parent projects.",
+    "description": "Retrieves submit requirement templates configured in `project.config` and in its parent projects.\n\nThe calling user must be authenticated and must have read access to the `refs/meta/config` branch of the requested project and all its parent projects.\n\nAs response a list of SubmitRequirementInfo entities is returned. If no templates are configured, an empty list is returned.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5414,7 +5414,7 @@
   {
     "name": "getProjectsProjectIdSubmitRequirementsTemplatesSubmitReq",
     "title": "Getprojectsprojectidsubmitrequirementstemplatessubmitreq",
-    "description": "Retrieves a single effective submit requirement template for a project. The returned template may be defined in the project itself or inherited from one of its parent projects.",
+    "description": "Retrieves a single effective submit requirement template for a project. The returned template may be defined in the project itself or inherited from one of its parent projects.\n\nThe calling user must be authenticated and must have read access to the `refs/meta/config` branch of the requested project and all its parent projects.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5446,7 +5446,7 @@
   {
     "name": "getProjectsProjectIdTags",
     "title": "Getprojectsprojectidtags",
-    "description": "List the tags of a project.",
+    "description": "List the tags of a project.\n\nAs result a list of TagInfo entries is returned.\n\nOnly includes tags under the `refs/tags/` namespace.",
     "inputSchema": {
       "type": "object",
       "properties": {
